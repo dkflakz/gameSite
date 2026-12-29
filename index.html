@@ -142,7 +142,7 @@
         <div class="space-y-1">
           <p class="text-sm sm:text-base font-bold text-rose-700 dark:text-rose-300">게임 설정 파일을 불러오지 못했습니다.</p>
           <p id="errorDetail" class="text-xs text-rose-600/80 dark:text-rose-300/80">
-            <code>./assets/games-config.json</code> 파일 경로와 배포 상태를 확인해 주세요. (로컬 <code>file://</code> 환경에서는 정적 서버가 필요합니다.)
+            <code>./assets/games-config.json</code> 파일 경로와 배포 상태를 확인해 주세요.
           </p>
         </div>
         <button id="retryBtn" type="button" class="px-5 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-colors">
@@ -169,12 +169,12 @@
   <script>
     const GAMES_CONFIG_CANDIDATES = [
       './assets/games-config.json',
+      'assets/games-config.json',
       './games-config.json',
       './games.json'
     ];
     const THEME_KEY = 'play_arcade_lab_portal_theme';
 
-    // 카테고리별 SVG 폴백 프리셋
     const SVG_PRESETS = {
       '시뮬레이션': {
         gradient: 'from-amber-500 via-orange-600 to-slate-900',
@@ -461,6 +461,13 @@
       });
     }
 
+    function extractGameList(data) {
+      if (Array.isArray(data)) return data;
+      if (Array.isArray(data?.games)) return data.games;
+      if (Array.isArray(data?.items)) return data.items;
+      return null;
+    }
+
     async function loadGamesConfig() {
       loadingState.classList.remove('hidden');
       errorState.classList.add('hidden');
@@ -468,19 +475,21 @@
       emptyState.classList.add('hidden');
       gameCountLabel.textContent = '불러오는 중...';
 
-      let lastError = '설정 파일을 찾을 수 없습니다.';
+      const attempts = [];
 
       for (const path of GAMES_CONFIG_CANDIDATES) {
+        const resolvedUrl = new URL(path, window.location.href);
+        resolvedUrl.searchParams.set('t', String(Date.now()));
         try {
-          const res = await fetch(`${path}?t=${Date.now()}`, { cache: 'no-store' });
+          const res = await fetch(resolvedUrl.toString(), { cache: 'no-store' });
           if (!res.ok) {
-            lastError = `HTTP ${res.status} (${path})`;
+            attempts.push(`${path} → HTTP ${res.status}`);
             continue;
           }
           const data = await res.json();
-          const list = Array.isArray(data) ? data : (Array.isArray(data?.games) ? data.games : null);
+          const list = extractGameList(data);
           if (!list) {
-            lastError = `JSON 형식 오류 (${path})`;
+            attempts.push(`${path} → 배열 형식 아님`);
             continue;
           }
           state.games = list;
@@ -488,14 +497,16 @@
           renderPortal();
           return;
         } catch (err) {
-          lastError = `${err.message} (${path})`;
+          attempts.push(`${path} → ${err.message}`);
         }
       }
 
       loadingState.classList.add('hidden');
       errorState.classList.remove('hidden');
       gameCountLabel.textContent = '로드 실패';
-      errorDetail.innerHTML = `<code>./assets/games-config.json</code> 파일을 불러오지 못했습니다 (${escapeHtml(lastError)}). 파일 위치와 배포 상태를 확인해 주세요.`;
+      errorDetail.innerHTML = attempts
+        .map(line => `<code>${escapeHtml(line)}</code>`)
+        .join('<br />');
     }
 
     searchInput.addEventListener('input', e => {
