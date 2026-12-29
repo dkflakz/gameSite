@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLAY ARCADE LAB · 인디 웹게임 포털 허브</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          colors: {
+            navy: {
+              700: '#1e2a4a',
+              800: '#16203a',
+              900: '#0f172a',
+              950: '#090e1a'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .card-hover { transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease; }
+    .card-hover:hover { transform: translateY(-4px); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <!-- 상단 네비게이션 -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-navy-950/85 border-b border-slate-200 dark:border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="4" />
+            <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">PLAY ARCADE LAB</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate hidden sm:block">인디 웹게임 포털 허브 · GitHub Pages & 커스텀 도메인 대응</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openManageBtn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-500/25 transition-colors flex items-center gap-1.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>게임 추가 / 링크 관리</span>
+        </button>
+        <button id="themeToggleBtn" type="button" class="p-2 rounded-xl bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 dark:hover:bg-navy-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-navy-700 transition-colors" title="다크/라이트 모드 전환" aria-label="테마 전환">
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <!-- 히어로 안내 섹션 -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-purple-600 to-slate-900 text-white p-6 sm:p-10 shadow-xl">
+      <div class="relative z-10 max-w-2xl space-y-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-sm border border-white/20">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          정적 배포 · GitHub Pages 즉시 테스트 가능
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+          내가 만든 웹게임을<br class="hidden sm:inline" /> 한곳에 모아 플레이하세요.
+        </h2>
+        <p class="text-sm sm:text-base text-indigo-100 leading-relaxed">
+          도메인을 구매하기 전에도 GitHub Pages 임시 주소로 테스트하고, 추후 서브도메인(<code>game.example.com</code>)으로 주소만 바꾸어 그대로 확장할 수 있습니다.
+        </p>
+      </div>
+      <div class="absolute -right-12 -bottom-16 w-64 h-64 rounded-full bg-pink-500/25 blur-3xl pointer-events-none"></div>
+      <div class="absolute right-20 -top-12 w-48 h-48 rounded-full bg-cyan-400/20 blur-3xl pointer-events-none"></div>
+    </section>
+
+    <!-- 검색 및 카테고리 필터 -->
+    <section class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div id="categoryFilters" class="flex flex-wrap items-center gap-2"></div>
+      <div class="relative w-full md:w-72 shrink-0">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="게임 이름·설명·태그 검색..."
+          class="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        />
+      </div>
+    </section>
+
+    <!-- 게임 카드 그리드 -->
+    <section>
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">등록된 게임</h3>
+        <span id="gameCountLabel" class="text-xs font-semibold text-slate-500 dark:text-slate-400">총 0개</span>
+      </div>
+      <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="emptyState" class="hidden py-16 text-center rounded-2xl border border-dashed border-slate-300 dark:border-navy-700 bg-white/50 dark:bg-navy-900/40">
+        <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">조건에 맞는 게임이 없습니다.</p>
+        <p class="text-xs text-slate-400 mt-1">검색어를 지우거나 다른 카테고리를 선택해 보세요.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 mt-10 border-t border-slate-200 dark:border-navy-800 text-center text-xs text-slate-500 dark:text-slate-400">
+    <p>PLAY ARCADE LAB · 모든 설정은 브라우저 <code>localStorage</code>에 안전하게 저장됩니다.</p>
+  </footer>
+
+  <!-- 관리 모달 -->
+  <div id="manageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-3xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700 shadow-2xl overflow-hidden">
+      <!-- 모달 헤더 -->
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-navy-800 flex items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">게임 추가 / 링크 관리</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">임시 GitHub Pages 주소, 서브도메인, 썸네일 이미지를 자유롭게 편집하세요.</p>
+        </div>
+        <button id="closeManageBtn" type="button" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-navy-800 transition-colors" aria-label="모달 닫기">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 모달 탭 -->
+      <div class="px-6 pt-3 border-b border-slate-200 dark:border-navy-800 flex gap-2 overflow-x-auto">
+        <button type="button" data-tab="links" class="manage-tab px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-indigo-500 text-indigo-600 dark:text-indigo-400 whitespace-nowrap">
+          기존 게임 링크·썸네일 편집
+        </button>
+        <button type="button" data-tab="add" class="manage-tab px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap">
+          새 게임 추가
+        </button>
+        <button type="button" data-tab="export" class="manage-tab px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap">
+          JSON 내보내기 / 가져오기
+        </button>
+      </div>
+
+      <!-- 모달 바디 -->
+      <div class="p-6 overflow-y-auto flex-1 space-y-4">
+        <!-- 탭 1: 기존 게임 목록 -->
+        <div id="tabPanelLinks" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2">
+            <p class="text-xs text-slate-500 dark:text-slate-400">변경 후 반드시 우측의 <strong>변경 사항 저장</strong> 버튼을 눌러주세요.</p>
+            <div class="flex items-center gap-2">
+              <button id="resetDefaultBtn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-rose-300 dark:border-rose-500/40 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10">
+                기본 목록 복원
+              </button>
+              <button id="saveLinksBtn" type="button" class="px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-500/20">
+                변경 사항 저장
+              </button>
+            </div>
+          </div>
+          <div id="manageLinksList" class="space-y-4"></div>
+        </div>
+
+        <!-- 탭 2: 새 게임 추가 -->
+        <form id="tabPanelAdd" class="hidden space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1" for="addTitle">게임 이름 *</label>
+              <input id="addTitle" type="text" required placeholder="예: 던전 클리커" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1" for="addCategory">카테고리</label>
+              <select id="addCategory" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="시뮬레이션">시뮬레이션</option>
+                <option value="강화·클리커">강화·클리커</option>
+                <option value="액션·러너">액션·러너</option>
+                <option value="슈팅">슈팅</option>
+                <option value="퍼즐">퍼즐</option>
+                <option value="기타">기타</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1" for="addVersion">버전</label>
+              <input id="addVersion" type="text" value="v0.1.0" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1" for="addStatus">상태</label>
+              <select id="addStatus" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="playable">플레이 가능</option>
+                <option value="dev">개발 중</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1" for="addTag">태그 (선택)</label>
+              <input id="addTag" type="text" placeholder="예: NEW, HOT, RPG" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1" for="addDesc">간단 설명</label>
+            <textarea id="addDesc" rows="2" placeholder="게임의 핵심 재미를 한두 문장으로 적어주세요." class="w-full px-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1" for="addUrl">게임 URL (GitHub Pages / 서브도메인)</label>
+              <input id="addUrl" type="url" placeholder="https://username.github.io/game-repo/" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1" for="addSubdomain">서브도메인 메모 (선택)</label>
+              <input id="addSubdomain" type="text" placeholder="예: dungeon.example.com" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono" />
+            </div>
+          </div>
+
+          <!-- 새 게임 썸네일 미리보기 & 업로드 (img + fallback SVG 항상 공존) -->
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-navy-800 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">썸네일 설정 (권장 16:9 / 800×450px)</span>
+                <span id="addThumbStatus" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-navy-800 text-slate-600 dark:text-slate-300">기본 SVG 표시 중</span>
+              </div>
+              <button type="button" id="addThumbClearBtn" class="text-[11px] font-semibold text-rose-500 hover:underline hidden">기본 SVG로 초기화</button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <!-- 고정 16:9 미리보기 컨테이너 -->
+              <div class="relative w-full sm:w-48 aspect-video rounded-xl overflow-hidden bg-slate-900 border border-slate-300 dark:border-navy-700 shrink-0">
+                <img id="addThumbImg" alt="새 게임 썸네일 미리보기" class="w-full h-full object-cover" style="display: none;" />
+                <div id="addThumbFallback" class="w-full h-full flex items-center justify-center"></div>
+              </div>
+
+              <div class="flex-1 space-y-2 min-w-0">
+                <div id="addThumbDropZone" class="flex items-center justify-center px-3 py-2.5 rounded-xl border border-dashed border-indigo-400/70 dark:border-indigo-500/60 bg-indigo-50/60 dark:bg-indigo-500/10 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 transition-colors cursor-pointer">
+                  <input id="addThumbFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+                  <span class="text-xs font-medium text-indigo-700 dark:text-indigo-300 text-center">이미지 드래그 앤 드롭 또는 클릭 (PNG / JPG / WEBP / GIF)</span>
+                </div>
+                <input id="addThumbUrl" type="text" placeholder="./assets/thumb.png 또는 https://... (이미지 URL 직접 입력)" class="w-full px-3 py-2 text-xs font-mono rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-400 cursor-pointer">
+                    <input id="addThumbCompress" type="checkbox" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                    자동 리사이즈·압축 (최대 800×450 WebP)
+                  </label>
+                  <span id="addThumbHint" class="text-[11px] text-slate-400"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button type="submit" class="px-5 py-2.5 text-sm font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-500/20">
+              허브에 게임 추가
+            </button>
+          </div>
+        </form>
+
+        <!-- 탭 3: JSON 내보내기 / 가져오기 -->
+        <div id="tabPanelExport" class="hidden space-y-4">
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            현재 저장된 게임 목록(<code>thumbnail</code>, <code>url</code>, <code>title</code>, <code>category</code>, <code>description</code>, <code>tag</code>, <code>svgKey</code> 포함)을 JSON으로 내보내거나 불러올 수 있습니다.
+            GitHub Pages 배포 시 이 JSON을 코드의 <code>DEFAULT_GAMES</code>에 붙여넣으면 모든 방문자에게 동일하게 보입니다.
+          </p>
+          <textarea id="exportJsonArea" rows="11" class="w-full p-3.5 text-xs font-mono rounded-xl bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <div class="flex flex-wrap items-center justify-end gap-2">
+            <button id="importJsonBtn" type="button" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-500/20">
+              JSON 불러오기 적용
+            </button>
+            <button id="copyJsonBtn" type="button" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-500/20">
+              JSON 복사
+            </button>
+            <button id="downloadJsonBtn" type="button" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-slate-800 dark:bg-navy-700 hover:bg-slate-700 dark:hover:bg-navy-600 text-white">
+              games-config.json 다운로드
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-xl transition-all duration-300 opacity-0 pointer-events-none translate-y-2 max-w-[90vw] text-center"></div>
+
+  <script>
+    const STORAGE_KEY_GAMES = 'play_arcade_lab_games_v2';
+    const STORAGE_KEY_THEME = 'play_arcade_lab_theme_v1';
+
+    const DEFAULT_GAMES = [
+      {
+        id: 'landlord',
+        title: '대건물주 : 건물주 키우기',
+        category: '시뮬레이션',
+        description: '월세 정산과 건물 증축, 알바·비서 고용, 스토리 모드를 통해 최고의 건물주가 되는 경영 시뮬레이션입니다.',
+        status: 'playable',
+        version: 'v1.2.0',
+        tag: 'HOT',
+        url: '',
+        thumbnail: '',
+        suggestedSubdomain: 'landlord.example.com',
+        svgKey: 'building'
+      },
+      {
+        id: 'life-upgrade',
+        title: '인생 강화하기',
+        category: '강화·클리커',
+        description: '+0부터 +20 이상 인생 랭크를 강화하세요! 멘탈 보호권과 수집 도감으로 나만의 인생을 설계하는 강화 게임입니다.',
+        status: 'playable',
+        version: 'v1.0.5',
+        tag: 'BEST',
+        url: '',
+        thumbnail: '',
+        suggestedSubdomain: 'life.example.com',
+        svgKey: 'life'
+      },
+      {
+        id: 'girl-runner',
+        title: '소녀 달리기',
+        category: '액션·러너',
+        description: '도심 등굣길을 질주하는 2D 횡스크롤 러너! 장애물을 피하고 아이템을 모아 지각을 면하세요.',
+        status: 'dev',
+        version: 'v0.8.2',
+        tag: 'NEW',
+        url: '',
+        thumbnail: '',
+        suggestedSubdomain: 'runner.example.com',
+        svgKey: 'runner'
+      },
+      {
+        id: 'sword-upgrade',
+        title: '검 강화 웹게임',
+        category: '강화·클리커',
+        description: '21단계의 화려한 검 외형 변화, 대장간 의뢰, 강력한 보스 토벌이 어우러진 정통 대장간 강화 웹게임입니다.',
+        status: 'playable',
+        version: 'v1.4.0',
+        tag: 'RPG',
+        url: '',
+        thumbnail: '',
+        suggestedSubdomain: 'sword.example.com',
+        svgKey: 'sword'
+      },
+      {
+        id: 'last-war-bridge',
+        title: '라스트 워 브릿지 서바이벌',
+        category: '슈팅',
+        description: '몰려오는 적을 막아내는 전술 서바이벌 슈팅! 7종 지원 스킬과 기지 업그레이드로 최후의 다리를 사수하세요.',
+        status: 'dev',
+        version: 'v0.6.4',
+        tag: 'ACTION',
+        url: '',
+        thumbnail: '',
+        suggestedSubdomain: 'bridge.example.com',
+        svgKey: 'shooter'
+      }
+    ];
+
+    const SVG_PRESETS = {
+      building: {
+        gradient: 'from-amber-500 via-orange-600 to-slate-900',
+        svg: `<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+                <rect x="14" y="10" width="36" height="46" rx="4" fill="rgba(255,255,255,0.18)" stroke="white" stroke-width="2.5"/>
+                <path d="M22 20h6M36 20h6M22 30h6M36 30h6M22 40h6M36 40h6" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                <rect x="27" y="46" width="10" height="10" rx="1.5" fill="white"/>
+              </svg>`
+      },
+      life: {
+        gradient: 'from-emerald-500 via-teal-600 to-cyan-900',
+        svg: `<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+                <path d="M32 10l6.5 13.5L54 25.5 42.5 36l3 15L32 43.5 18.5 51l3-15L10 25.5l15.5-2L32 10z" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
+              </svg>`
+      },
+      runner: {
+        gradient: 'from-pink-500 via-rose-500 to-indigo-900',
+        svg: `<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+                <circle cx="38" cy="14" r="6" fill="white"/>
+                <path d="M20 26l12-2 8 8-6 10 10 10M24 38l-10 8M32 24l-8 14" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>`
+      },
+      sword: {
+        gradient: 'from-indigo-500 via-violet-600 to-slate-900',
+        svg: `<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+                <path d="M48 12L22 38l4 4L52 16l-4-4z" fill="rgba(255,255,255,0.28)" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M16 34l14 14M18 46l-6 6" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>`
+      },
+      shooter: {
+        gradient: 'from-sky-500 via-blue-700 to-slate-950',
+        svg: `<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="18" stroke="white" stroke-width="2.5" fill="rgba(255,255,255,0.12)"/>
+                <circle cx="32" cy="32" r="5" fill="white"/>
+                <path d="M32 6v10M32 48v10M6 32h10M48 32h10" stroke="white" stroke-width="3" stroke-linecap="round"/>
+              </svg>`
+      },
+      default: {
+        gradient: 'from-slate-600 via-indigo-700 to-slate-900',
+        svg: `<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+                <rect x="10" y="18" width="44" height="28" rx="10" fill="rgba(255,255,255,0.18)" stroke="white" stroke-width="2.5"/>
+                <path d="M22 26v12M16 32h12" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="42" cy="29" r="2.5" fill="white"/>
+                <circle cx="47" cy="35" r="2.5" fill="white"/>
+              </svg>`
+      }
+    };
+
+    let games = loadGames();
+    let activeCategory = '전체';
+    let searchQuery = '';
+    let toastTimer = null;
+
+    function cloneDefaults() {
+      return DEFAULT_GAMES.map(g => ({ ...g }));
+    }
+
+    function loadGames() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_GAMES);
+        if (!raw) return cloneDefaults();
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return cloneDefaults();
+        return parsed;
+      } catch (e) {
+        return cloneDefaults();
+      }
+    }
+
+    function saveGames() {
+      try {
+        localStorage.setItem(STORAGE_KEY_GAMES, JSON.stringify(games));
+        return true;
+      } catch (err) {
+        const isQuota = err && (err.name === 'QuotaExceededError' || err.code === 22 || err.code === 1014);
+        if (isQuota) {
+          showToast('저장 공간이 부족합니다(QuotaExceededError). 썸네일을 압축하거나 외부 URL을 사용해 주세요.');
+        } else {
+          showToast('저장 중 오류가 발생했습니다: ' + (err?.message || '알 수 없는 오류'));
+        }
+        return false;
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getSvgPreset(svgKey, category) {
+      const catMap = {
+        '시뮬레이션': 'building',
+        '강화·클리커': 'sword',
+        '액션·러너': 'runner',
+        '슈팅': 'shooter'
+      };
+      const key = (svgKey && SVG_PRESETS[svgKey]) ? svgKey : (catMap[category] || 'default');
+      return SVG_PRESETS[key] || SVG_PRESETS.default;
+    }
+
+    function buildSvgFallbackHtml(svgKey, category) {
+      const preset = getSvgPreset(svgKey, category);
+      return `
+        <div class="w-full h-full bg-gradient-to-br ${preset.gradient} flex items-center justify-center relative overflow-hidden">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.22),transparent_60%)]"></div>
+          <div class="relative z-10">${preset.svg}</div>
+        </div>
+      `;
+    }
+
+    // 미리보기 박스 상태 제어 (DOM 교체 없이 img / fallback display만 토글)
+    function setPreviewState(imgEl, fallbackEl, statusEl, clearBtn, src, hintEl, hintText) {
+      const trimmed = (src || '').trim();
+      if (hintEl && hintText !== undefined) {
+        hintEl.textContent = hintText;
+      }
+
+      if (!trimmed) {
+        imgEl.removeAttribute('src');
+        imgEl.style.display = 'none';
+        fallbackEl.style.display = 'block';
+        if (statusEl) {
+          statusEl.textContent = '기본 SVG 표시 중';
+          statusEl.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-navy-800 text-slate-600 dark:text-slate-300';
+        }
+        if (clearBtn) clearBtn.classList.add('hidden');
+        return;
+      }
+
+      if (clearBtn) clearBtn.classList.remove('hidden');
+      if (statusEl) {
+        statusEl.textContent = '불러오는 중...';
+        statusEl.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300';
+      }
+
+      // 같은 URL 재할당 시 이벤트가 누락되지 않도록 리스너는 최초 1회만 바인딩
+      imgEl.dataset.expectedSrc = trimmed;
+      imgEl.src = trimmed;
+    }
+
+    function bindPreviewEvents(imgEl, fallbackEl, statusEl) {
+      if (imgEl.dataset.bound === '1') return;
+      imgEl.dataset.bound = '1';
+
+      imgEl.addEventListener('load', () => {
+        if (!imgEl.getAttribute('src')) return;
+        imgEl.style.display = 'block';
+        fallbackEl.style.display = 'none';
+        if (statusEl) {
+          statusEl.textContent = '미리보기 로드됨';
+          statusEl.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300';
+        }
+      });
+
+      imgEl.addEventListener('error', () => {
+        if (!imgEl.getAttribute('src')) return;
+        imgEl.style.display = 'none';
+        fallbackEl.style.display = 'block';
+        if (statusEl) {
+          statusEl.textContent = '이미지를 불러올 수 없음';
+          statusEl.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300';
+        }
+      });
+    }
+
+    // 안전한 이미지 파일 읽기 + 선택적 Canvas 리사이즈/WebP 압축 (실패 시 원본 폴백)
+    function processImageFile(file, shouldCompress = true) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type || !file.type.startsWith('image/')) {
+          reject(new Error('PNG, JPG, WEBP, GIF 이미지 파일만 업로드할 수 있습니다.'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('파일을 읽는 중 오류가 발생했습니다.'));
+        reader.onload = ev => {
+          const originalDataUrl = ev.target.result;
+          const origKB = Math.round(file.size / 1024);
+
+          // GIF는 애니메이션 유지를 위해 원본 유지
+          if (!shouldCompress || file.type === 'image/gif') {
+            resolve({
+              dataUrl: originalDataUrl,
+              info: `${origKB}KB (원본 유지)`,
+              isLarge: origKB > 500
+            });
+            return;
+          }
+
+          const tempImg = new Image();
+          tempImg.onerror = () => resolve({
+            dataUrl: originalDataUrl,
+            info: `${origKB}KB (원본 폴백)`,
+            isLarge: origKB > 500
+          });
+          tempImg.onload = () => {
+            try {
+              const maxW = 800;
+              const maxH = 450;
+              let w = tempImg.naturalWidth || tempImg.width;
+              let h = tempImg.naturalHeight || tempImg.height;
+              if (!w || !h) throw new Error('invalid dimensions');
+
+              if (w > maxW || h > maxH) {
+                const ratio = Math.min(maxW / w, maxH / h);
+                w = Math.max(1, Math.round(w * ratio));
+                h = Math.max(1, Math.round(h * ratio));
+              }
+
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              if (!ctx) throw new Error('no 2d context');
+
+              ctx.clearRect(0, 0, w, h);
+              ctx.drawImage(tempImg, 0, 0, w, h);
+
+              let outUrl = '';
+              try {
+                outUrl = canvas.toDataURL('image/webp', 0.85);
+                if (!outUrl || !outUrl.startsWith('data:image/webp')) {
+                  outUrl = canvas.toDataURL('image/jpeg', 0.85);
+                }
+              } catch (_) {
+                outUrl = originalDataUrl;
+              }
+
+              if (!outUrl || !outUrl.startsWith('data:image/')) {
+                outUrl = originalDataUrl;
+              }
+
+              const estKB = Math.round((outUrl.length * 0.75) / 1024);
+              resolve({
+                dataUrl: outUrl,
+                info: `~${estKB}KB (${w}×${h})`,
+                isLarge: estKB > 450
+              });
+            } catch (_) {
+              resolve({
+                dataUrl: originalDataUrl,
+                info: `${origKB}KB (원본 폴백)`,
+                isLarge: origKB > 500
+              });
+            }
+          };
+          tempImg.src = originalDataUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // 테마 초기화 및 전환
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEY_THEME);
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+      });
+    }
+
+    // 카테고리 필터 렌더링
+    function renderCategories() {
+      const cats = ['전체', ...new Set(games.map(g => g.category).filter(Boolean))];
+      if (!cats.includes(activeCategory)) activeCategory = '전체';
+      const container = document.getElementById('categoryFilters');
+      container.innerHTML = cats.map(cat => {
+        const active = cat === activeCategory;
+        return `
+          <button type="button" data-cat="${escapeHtml(cat)}" class="cat-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-colors ${
+            active
+              ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20'
+              : 'bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-navy-700 hover:border-indigo-400'
+          }">${escapeHtml(cat)}</button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderCategories();
+          renderGames();
+        });
+      });
+    }
+
+    // 메인 게임 카드 그리드 렌더링 (인라인 onerror 제거, addEventListener로 안전 바인딩)
+    function renderGames() {
+      renderCategories();
+      const grid = document.getElementById('gamesGrid');
+      const empty = document.getElementById('emptyState');
+      const countLabel = document.getElementById('gameCountLabel');
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = games.filter(g => {
+        const matchCat = activeCategory === '전체' || g.category === activeCategory;
+        const matchQuery = !q ||
+          (g.title || '').toLowerCase().includes(q) ||
+          (g.description || '').toLowerCase().includes(q) ||
+          (g.category || '').toLowerCase().includes(q) ||
+          (g.tag || '').toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      countLabel.textContent = `총 ${filtered.length}개`;
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(game => {
+        const playable = game.status === 'playable';
+        const hasUrl = Boolean(game.url && game.url.trim());
+        const statusBadge = playable
+          ? '<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/90 text-white shadow">플레이 가능</span>'
+          : '<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-500/90 text-white shadow">개발 중</span>';
+        const tagBadge = game.tag
+          ? `<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-slate-900/70 text-white backdrop-blur-sm">${escapeHtml(game.tag)}</span>`
+          : '';
+
+        return `
+          <article class="group card-hover flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700/80 hover:border-indigo-400 dark:hover:border-indigo-500/70 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10">
+            <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
+              <img data-card-img="${escapeHtml(game.id)}" alt="${escapeHtml(game.title)} 썸네일" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" style="display: none;" />
+              <div data-card-fallback="${escapeHtml(game.id)}" class="w-full h-full">
+                ${buildSvgFallbackHtml(game.svgKey, game.category)}
+              </div>
+              <div class="absolute top-3 left-3 flex items-center gap-1.5 z-20">
+                ${statusBadge}
+                ${tagBadge}
+              </div>
+              <span class="absolute bottom-2.5 right-3 z-20 px-2 py-0.5 text-[10px] font-mono font-semibold rounded-md bg-slate-950/65 text-slate-100 backdrop-blur-sm">
+                ${escapeHtml(game.version || 'v1.0.0')}
+              </span>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">${escapeHtml(game.category || '기타')}</span>
+                  ${game.suggestedSubdomain ? `<span class="text-[10px] font-mono text-slate-400 truncate max-w-[140px]">${escapeHtml(game.suggestedSubdomain)}</span>` : ''}
+                </div>
+                <h4 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(game.title)}</h4>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">${escapeHtml(game.description || '')}</p>
+              </div>
+
+              <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-navy-800">
+                ${hasUrl
+                  ? `<a href="${escapeHtml(game.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-colors">플레이하기</a>`
+                  : `<button type="button" data-open-manage="1" class="flex-1 text-center px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-slate-200 dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-600 hover:text-white transition-colors">URL 연결하기</button>`
+                }
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // 렌더링 후 모든 카드 이미지에 load/error 리스너 안전 연결
+      filtered.forEach(game => {
+        const imgEl = grid.querySelector(`[data-card-img="${CSS.escape(game.id)}"]`);
+        const fallbackEl = grid.querySelector(`[data-card-fallback="${CSS.escape(game.id)}"]`);
+        if (!imgEl || !fallbackEl) return;
+        bindPreviewEvents(imgEl, fallbackEl, null);
+        if (game.thumbnail && game.thumbnail.trim()) {
+          setPreviewState(imgEl, fallbackEl, null, null, game.thumbnail.trim());
+        }
+      });
+
+      grid.querySelectorAll('[data-open-manage="1"]').forEach(btn => {
+        btn.addEventListener('click', () => openManageModal('links'));
+      });
+    }
+
+    // 관리 모달 열기/닫기 및 탭 전환
+    const manageModal = document.getElementById('manageModal');
+    function openManageModal(tab = 'links') {
+      manageModal.classList.remove('hidden');
+      manageModal.classList.add('flex');
+      switchManageTab(tab);
+      renderManageLinks();
+      refreshExportArea();
+    }
+
+    function closeManageModal() {
+      manageModal.classList.add('hidden');
+      manageModal.classList.remove('flex');
+    }
+
+    function switchManageTab(tab) {
+      document.querySelectorAll('.manage-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.classList.toggle('border-indigo-500', isActive);
+        btn.classList.toggle('text-indigo-600', isActive);
+        btn.classList.toggle('dark:text-indigo-400', isActive);
+        btn.classList.toggle('border-transparent', !isActive);
+        btn.classList.toggle('text-slate-500', !isActive);
+        btn.classList.toggle('dark:text-slate-400', !isActive);
+      });
+      document.getElementById('tabPanelLinks').classList.toggle('hidden', tab !== 'links');
+      document.getElementById('tabPanelAdd').classList.toggle('hidden', tab !== 'add');
+      document.getElementById('tabPanelExport').classList.toggle('hidden', tab !== 'export');
+      if (tab === 'export') refreshExportArea();
+    }
+
+    function refreshExportArea() {
+      document.getElementById('exportJsonArea').value = JSON.stringify(games, null, 2);
+    }
+
+    // 기존 게임 편집 목록 렌더링 (img + fallback SVG 항상 공존)
+    function renderManageLinks() {
+      const container = document.getElementById('manageLinksList');
+      container.innerHTML = games.map((game, idx) => `
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-navy-800 space-y-3" data-row-idx="${idx}">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(game.title)}</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(game.category)} · ${escapeHtml(game.version || 'v1.0.0')}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <select data-status-idx="${idx}" class="manage-status px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700">
+                <option value="playable" ${game.status === 'playable' ? 'selected' : ''}>플레이 가능</option>
+                <option value="dev" ${game.status !== 'playable' ? 'selected' : ''}>개발 중</option>
+              </select>
+              <button type="button" data-delete-idx="${idx}" class="delete-game-btn p-1.5 rounded-lg text-rose-500 hover:bg-rose-500/10" title="게임 삭제">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <input
+            type="url"
+            data-url-idx="${idx}"
+            value="${escapeHtml(game.url || '')}"
+            placeholder="https://username.github.io/repo 또는 https://${escapeHtml(game.suggestedSubdomain || 'game.example.com')}"
+            class="manage-url w-full px-3 py-2 text-xs font-mono rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+
+          <div class="pt-3 border-t border-slate-200/80 dark:border-navy-800 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">썸네일 (16:9)</span>
+                <span data-status-badge="${idx}" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-navy-800 text-slate-600 dark:text-slate-300">기본 SVG 표시 중</span>
+              </div>
+              <button type="button" data-clear-thumb="${idx}" class="text-[11px] font-semibold text-rose-500 hover:underline hidden">
+                기본 SVG로 초기화
+              </button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <div class="relative w-full sm:w-44 aspect-video rounded-xl overflow-hidden bg-slate-900 border border-slate-300 dark:border-navy-700 shrink-0">
+                <img data-preview-img="${idx}" alt="${escapeHtml(game.title)} 미리보기" class="w-full h-full object-cover" style="display: none;" />
+                <div data-preview-fallback="${idx}" class="w-full h-full">
+                  ${buildSvgFallbackHtml(game.svgKey, game.category)}
+                </div>
+              </div>
+
+              <div class="flex-1 space-y-2 min-w-0">
+                <div data-dropzone="${idx}" class="flex items-center justify-center px-3 py-2 rounded-lg border border-dashed border-indigo-400/70 dark:border-indigo-500/60 bg-indigo-50/50 dark:bg-indigo-500/10 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 transition-colors cursor-pointer">
+                  <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-file-input="${idx}" class="hidden" />
+                  <span class="text-[11px] font-medium text-indigo-700 dark:text-indigo-300 text-center">파일 드래그 앤 드롭 또는 클릭 (PNG / JPG / WEBP / GIF)</span>
+                </div>
+                <input
+                  type="text"
+                  data-thumb-url="${idx}"
+                  value="${escapeHtml(game.thumbnail || '')}"
+                  placeholder="./assets/thumb.png 또는 https://... (이미지 URL)"
+                  class="manage-thumb-url w-full px-3 py-1.5 text-[11px] font-mono rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 cursor-pointer">
+                    <input type="checkbox" checked data-compress="${idx}" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                    자동 압축 (최대 800×450 WebP)
+                  </label>
+                  <span data-hint="${idx}" class="text-[10px] text-slate-400"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      games.forEach((game, idx) => {
+        const imgEl = container.querySelector(`[data-preview-img="${idx}"]`);
+        const fallbackEl = container.querySelector(`[data-preview-fallback="${idx}"]`);
+        const statusEl = container.querySelector(`[data-status-badge="${idx}"]`);
+        const clearBtn = container.querySelector(`[data-clear-thumb="${idx}"]`);
+        const urlInput = container.querySelector(`[data-thumb-url="${idx}"]`);
+        const dropZone = container.querySelector(`[data-dropzone="${idx}"]`);
+        const fileInput = container.querySelector(`[data-file-input="${idx}"]`);
+        const compressChk = container.querySelector(`[data-compress="${idx}"]`);
+        const hintEl = container.querySelector(`[data-hint="${idx}"]`);
+
+        bindPreviewEvents(imgEl, fallbackEl, statusEl);
+        setPreviewState(imgEl, fallbackEl, statusEl, clearBtn, game.thumbnail || '', hintEl, '');
+
+        const handleUrlChange = () => {
+          setPreviewState(imgEl, fallbackEl, statusEl, clearBtn, urlInput.value, hintEl, '');
+        };
+        urlInput.addEventListener('input', handleUrlChange);
+        urlInput.addEventListener('change', handleUrlChange);
+
+        clearBtn.addEventListener('click', () => {
+          urlInput.value = '';
+          fileInput.value = '';
+          setPreviewState(imgEl, fallbackEl, statusEl, clearBtn, '', hintEl, '초기화됨');
+        });
+
+        const handleFile = async file => {
+          try {
+            const res = await processImageFile(file, compressChk.checked);
+            urlInput.value = res.dataUrl;
+            setPreviewState(imgEl, fallbackEl, statusEl, clearBtn, res.dataUrl, hintEl, res.info);
+            showToast(res.isLarge ? '이미지 용량이 큽니다. 자동 압축을 권장합니다.' : '미리보기에 반영되었습니다. [변경 사항 저장]을 눌러주세요.');
+          } catch (err) {
+            showToast(err.message);
+          }
+        };
+
+        dropZone.addEventListener('click', () => fileInput.click());
+        dropZone.addEventListener('dragover', e => {
+          e.preventDefault();
+          dropZone.classList.add('ring-2', 'ring-indigo-500');
+        });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('ring-2', 'ring-indigo-500'));
+        dropZone.addEventListener('drop', e => {
+          e.preventDefault();
+          dropZone.classList.remove('ring-2', 'ring-indigo-500');
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+        });
+        fileInput.addEventListener('change', e => {
+          if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+        });
+      });
+
+      container.querySelectorAll('.delete-game-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.deleteIdx);
+          const removed = games.splice(idx, 1);
+          if (saveGames()) {
+            renderManageLinks();
+            renderGames();
+            showToast(`'${removed[0].title}' 항목을 삭제했습니다.`);
+          }
+        });
+      });
+    }
+
+    // 새 게임 추가 탭의 미리보기 바인딩
+    function initAddFormThumbPreview() {
+      const imgEl = document.getElementById('addThumbImg');
+      const fallbackEl = document.getElementById('addThumbFallback');
+      const statusEl = document.getElementById('addThumbStatus');
+      const clearBtn = document.getElementById('addThumbClearBtn');
+      const urlInput = document.getElementById('addThumbUrl');
+      const dropZone = document.getElementById('addThumbDropZone');
+      const fileInput = document.getElementById('addThumbFile');
+      const compressChk = document.getElementById('addThumbCompress');
+      const hintEl = document.getElementById('addThumbHint');
+      const catSelect = document.getElementById('addCategory');
+
+      fallbackEl.innerHTML = buildSvgFallbackHtml('', catSelect.value);
+      bindPreviewEvents(imgEl, fallbackEl, statusEl);
+      setPreviewState(imgEl, fallbackEl, statusEl, clearBtn, '', hintEl, '');
+
+      catSelect.addEventListener('change', () => {
+        fallbackEl.innerHTML = buildSvgFallbackHtml('', catSelect.value);
+      });
+
+      const handleUrlChange = () => {
+        setPreviewState(imgEl, fallbackEl, statusEl, clearBtn, urlInput.value, hintEl, '');
+      };
+      urlInput.addEventListener('input', handleUrlChange);
+      urlInput.addEventListener('change', handleUrlChange);
+
+      clearBtn.addEventListener('click', () => {
+        urlInput.value = '';
+        fileInput.value = '';
+        setPreviewState(imgEl, fallbackEl, statusEl, clearBtn, '', hintEl, '초기화됨');
+      });
+
+      const handleFile = async file => {
+        try {
+          const res = await processImageFile(file, compressChk.checked);
+          urlInput.value = res.dataUrl;
+          setPreviewState(imgEl, fallbackEl, statusEl, clearBtn, res.dataUrl, hintEl, res.info);
+        } catch (err) {
+          showToast(err.message);
+        }
+      };
+
+      dropZone.addEventListener('click', () => fileInput.click());
+      dropZone.addEventListener('dragover', e => {
+        e.preventDefault();
+        dropZone.classList.add('ring-2', 'ring-indigo-500');
+      });
+      dropZone.addEventListener('dragleave', () => dropZone.classList.remove('ring-2', 'ring-indigo-500'));
+      dropZone.addEventListener('drop', e => {
+        e.preventDefault();
+        dropZone.classList.remove('ring-2', 'ring-indigo-500');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+      });
+      fileInput.addEventListener('change', e => {
+        if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+      });
+
+      document.getElementById('tabPanelAdd').addEventListener('submit', e => {
+        e.preventDefault();
+        const title = document.getElementById('addTitle').value.trim();
+        if (!title) return;
+        const category = catSelect.value;
+        const version = document.getElementById('addVersion').value.trim() || 'v0.1.0';
+        const status = document.getElementById('addStatus').value;
+        const tag = document.getElementById('addTag').value.trim();
+        const description = document.getElementById('addDesc').value.trim();
+        const url = document.getElementById('addUrl').value.trim();
+        const suggestedSubdomain = document.getElementById('addSubdomain').value.trim() || '';
+        const thumbnail = urlInput.value.trim();
+
+        games.unshift({
+          id: 'game-' + Date.now(),
+          title,
+          category,
+          description,
+          status,
+          version,
+          tag,
+          url,
+          thumbnail,
+          suggestedSubdomain,
+          svgKey: ''
+        });
+
+        if (saveGames()) {
+          e.target.reset();
+          document.getElementById('addVersion').value = 'v0.1.0';
+          fallbackEl.innerHTML = buildSvgFallbackHtml('', catSelect.value);
+          setPreviewState(imgEl, fallbackEl, statusEl, clearBtn, '', hintEl, '');
+          renderGames();
+          renderManageLinks();
+          switchManageTab('links');
+          showToast(`'${title}' 게임이 추가되었습니다!`);
+        }
+      });
+    }
+
+    // 전역 이벤트 연결
+    document.getElementById('openManageBtn').addEventListener('click', () => openManageModal('links'));
+    document.getElementById('closeManageBtn').addEventListener('click', closeManageModal);
+    manageModal.addEventListener('click', e => {
+      if (e.target === manageModal) closeManageModal();
+    });
+    document.querySelectorAll('.manage-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchManageTab(btn.dataset.tab));
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderGames();
+    });
+
+    document.getElementById('saveLinksBtn').addEventListener('click', () => {
+      document.querySelectorAll('[data-url-idx]').forEach(el => {
+        const i = Number(el.dataset.urlIdx);
+        if (games[i]) games[i].url = el.value.trim();
+      });
+      document.querySelectorAll('[data-status-idx]').forEach(el => {
+        const i = Number(el.dataset.statusIdx);
+        if (games[i]) games[i].status = el.value;
+      });
+      document.querySelectorAll('[data-thumb-url]').forEach(el => {
+        const i = Number(el.dataset.thumbUrl);
+        if (games[i]) games[i].thumbnail = el.value.trim();
+      });
+      if (saveGames()) {
+        renderGames();
+        showToast('변경 사항(링크·상태·썸네일)이 저장되었습니다!');
+      }
+    });
+
+    document.getElementById('resetDefaultBtn').addEventListener('click', () => {
+      games = cloneDefaults();
+      if (saveGames()) {
+        renderManageLinks();
+        renderGames();
+        showToast('기본 게임 목록으로 복원되었습니다.');
+      }
+    });
+
+    // JSON 복사 (iframe 호환 execCommand 사용)
+    document.getElementById('copyJsonBtn').addEventListener('click', () => {
+      const area = document.getElementById('exportJsonArea');
+      area.select();
+      try {
+        document.execCommand('copy');
+        showToast('JSON이 클립보드에 복사되었습니다!');
+      } catch (_) {
+        showToast('복사에 실패했습니다. 텍스트를 직접 선택해 복사해 주세요.');
+      }
+    });
+
+    // JSON 파일 다운로드
+    document.getElementById('downloadJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([document.getElementById('exportJsonArea').value], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'games-config.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('games-config.json 다운로드를 시작했습니다.');
+    });
+
+    // JSON 불러오기
+    document.getElementById('importJsonBtn').addEventListener('click', () => {
+      try {
+        const parsed = JSON.parse(document.getElementById('exportJsonArea').value);
+        if (!Array.isArray(parsed)) throw new Error('배열 형식의 JSON이어야 합니다.');
+        games = parsed.map((item, idx) => ({
+          id: item.id || `imported-${Date.now()}-${idx}`,
+          title: String(item.title || '이름 없는 게임'),
+          category: String(item.category || '기타'),
+          description: String(item.description || ''),
+          status: item.status === 'playable' ? 'playable' : 'dev',
+          version: String(item.version || 'v1.0.0'),
+          tag: String(item.tag || ''),
+          url: String(item.url || ''),
+          thumbnail: String(item.thumbnail || ''),
+          suggestedSubdomain: String(item.suggestedSubdomain || ''),
+          svgKey: String(item.svgKey || '')
+        }));
+        if (saveGames()) {
+          renderManageLinks();
+          renderGames();
+          showToast('JSON 데이터를 성공적으로 불러왔습니다!');
+        }
+      } catch (err) {
+        showToast('JSON 형식 오류: ' + err.message);
+      }
+    });
+
+    // 앱 초기화
+    initTheme();
+    initAddFormThumbPreview();
+    renderGames();
+  </script>
+</body>
+</html>
