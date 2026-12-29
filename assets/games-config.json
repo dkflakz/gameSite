@@ -2,41 +2,41 @@
   {
     "id": "neonrider",
     "title": "네온라이더",
-    "category": "액션",
-    "description": "감각적인 네온 라이더의 차량들을 피하며 질주하는 게임입니다.",
     "url": "https://dkflakz.github.io/neon-rider/",
-    "thumbnail": "./assets/thumbs/neonrider.webp"
+    "thumbnail": "./assets/thumbs/neonrider.webp",
+    "category": "액션",
+    "description": "감각적인 네온 라이더의 차량들을 피하며 질주하는 게임입니다."
   },
   {
     "id": "landlord",
     "title": "대건물주",
-    "category": "시뮬레이션",
     "url": "https://dkflakz.github.io/Building_Tycoon/",
     "thumbnail": "./assets/thumbs/landlord.webp",
+    "category": "시뮬레이션",
     "description": "월세 정산과 건물 증축, 알바 고용으로 최고의 빌딩 오너가 되는 경영 시뮬레이션입니다."
   },
   {
     "id": "life-upgrade",
     "title": "인생 강화하기",
-    "category": "시뮬레이션",
     "url": "https://life.example.com",
     "thumbnail": "./assets/thumbs/life-upgrade.webp",
+    "category": "시뮬레이션",
     "description": "선택과 확률로 인생 랭크를 끌어올리고 다양한 엔딩을 수집하는 인생 시뮬레이션입니다."
   },
   {
     "id": "girl-runner",
     "title": "소녀 달리기",
-    "category": "액션",
-    "description": "도심 등굣길을 질주하며 장애물을 피하고 아이템을 모아 최고 기록에 도전하는 러너 게임입니다.",
     "url": "https://runner.example.com",
-    "thumbnail": "./thumbs/girl-runner.webp"
+    "thumbnail": "./assets/thumbs/girl-runner.webp",
+    "category": "액션",
+    "description": "도심 등굣길을 질주하며 장애물을 피하고 아이템을 모아 최고 기록에 도전하는 러너 게임입니다."
   },
   {
     "id": "last-war-bridge",
     "title": "라스트 워 브릿지 서바이벌",
-    "category": "아케이드",
-    "description": "몰려오는 적을 막아내고 지원 스킬과 업그레이드로 최후의 적을 쓰러뜨리는 서바이벌 게임입니다.",
     "url": "https://dkflakz.github.io/war-shooter/",
-    "thumbnail": "./thumbs/neonrider.webp"
+    "thumbnail": "./assets/thumbs/last-war-bridge.webp",
+    "category": "아케이드",
+    "description": "몰려오는 적을 막아내고 지원 스킬과 업그레이드로 최후의 적을 쓰러뜨리는 서바이벌 게임입니다."
   }
 ]
