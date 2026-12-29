@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PLAY ARCADE LAB</title>
   <meta name="description" content="설치 없이 브라우저에서 클릭 한 번으로 바로 즐기는 오리지널 인디 웹게임 포털" />
+  <link rel="icon" href="data:," />
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -166,7 +167,11 @@
   </footer>
 
   <script>
-    const GAMES_CONFIG_URL = './assets/games-config.json';
+    const GAMES_CONFIG_CANDIDATES = [
+      './assets/games-config.json',
+      './games-config.json',
+      './games.json'
+    ];
     const THEME_KEY = 'play_arcade_lab_portal_theme';
 
     // 카테고리별 SVG 폴백 프리셋
@@ -229,7 +234,6 @@
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // 테마 전환
     function initTheme() {
       const saved = localStorage.getItem(THEME_KEY);
       if (saved === 'light') {
@@ -245,11 +249,11 @@
 
     function escapeHtml(str) {
       return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
     }
 
     function buildSvgFallbackHtml(category, title) {
@@ -261,6 +265,74 @@
           <span class="relative z-10 text-xs font-bold text-white/90 truncate max-w-full">${escapeHtml(title || 'GAME')}</span>
         </div>
       `;
+    }
+
+    function getThumbCandidates(game) {
+      const list = [];
+      const raw = (game.thumbnail || '').trim();
+      const id = (game.id || '').trim();
+
+      if (raw) {
+        if (/^(https?:)?\/\//i.test(raw) || raw.startsWith('data:')) {
+          return [raw];
+        }
+        list.push(raw);
+        if (raw.startsWith('./thumbs/')) {
+          list.push('./assets/' + raw.slice(2));
+        } else if (raw.startsWith('thumbs/')) {
+          list.push('./assets/' + raw);
+        }
+        if (raw.startsWith('./assets/thumbs/')) {
+          list.push('./' + raw.slice('./assets/'.length));
+        } else if (raw.startsWith('assets/thumbs/')) {
+          list.push('./' + raw.slice('assets/'.length));
+        }
+      }
+
+      if (id) {
+        list.push(
+          `./assets/thumbs/${id}.webp`,
+          `./thumbs/${id}.webp`,
+          `./assets/thumbs/${id}.png`,
+          `./assets/thumbs/${id}.jpg`,
+          `./assets/${id}.webp`,
+          `./${id}.webp`
+        );
+      }
+
+      return [...new Set(list)];
+    }
+
+    function loadThumbWithFallback(imgEl, fallbackEl, game) {
+      const candidates = getThumbCandidates(game);
+      let idx = 0;
+
+      const showFallback = () => {
+        imgEl.style.display = 'none';
+        fallbackEl.style.display = 'block';
+      };
+
+      const tryNext = () => {
+        if (idx >= candidates.length) {
+          showFallback();
+          return;
+        }
+        const url = candidates[idx++];
+        const tester = new Image();
+        tester.onload = () => {
+          imgEl.src = url;
+          imgEl.style.display = 'block';
+          fallbackEl.style.display = 'none';
+        };
+        tester.onerror = tryNext;
+        tester.src = `${url}${url.includes('?') ? '&' : '?'}v=${Date.now()}`;
+      };
+
+      if (candidates.length === 0) {
+        showFallback();
+        return;
+      }
+      tryNext();
     }
 
     function renderCategoryChips() {
@@ -332,20 +404,6 @@
         fallbackEl.className = 'w-full h-full';
         fallbackEl.innerHTML = buildSvgFallbackHtml(categoryLabel, game.title);
 
-        imgEl.addEventListener('load', () => {
-          if (!imgEl.getAttribute('src')) return;
-          imgEl.style.display = 'block';
-          fallbackEl.style.display = 'none';
-        });
-        imgEl.addEventListener('error', () => {
-          imgEl.style.display = 'none';
-          fallbackEl.style.display = 'block';
-        });
-
-        if (game.thumbnail && typeof game.thumbnail === 'string' && game.thumbnail.trim()) {
-          imgEl.src = game.thumbnail.trim();
-        }
-
         const badge = document.createElement('span');
         badge.className = 'absolute top-3 left-3 z-20 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-slate-950/70 text-white backdrop-blur-sm border border-white/10';
         badge.textContent = categoryLabel;
@@ -353,6 +411,8 @@
         thumbWrap.appendChild(imgEl);
         thumbWrap.appendChild(fallbackEl);
         thumbWrap.appendChild(badge);
+
+        loadThumbWithFallback(imgEl, fallbackEl, game);
 
         const body = document.createElement('div');
         body.className = 'p-5 flex-1 flex flex-col justify-between gap-4';
@@ -408,21 +468,34 @@
       emptyState.classList.add('hidden');
       gameCountLabel.textContent = '불러오는 중...';
 
-      try {
-        const res = await fetch(`${GAMES_CONFIG_URL}?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const list = Array.isArray(data) ? data : (Array.isArray(data?.games) ? data.games : null);
-        if (!list) throw new Error('JSON 형식이 올바르지 않습니다.');
-        state.games = list;
-        loadingState.classList.add('hidden');
-        renderPortal();
-      } catch (err) {
-        loadingState.classList.add('hidden');
-        errorState.classList.remove('hidden');
-        gameCountLabel.textContent = '로드 실패';
-        errorDetail.innerHTML = `<code>./assets/games-config.json</code> 파일을 불러오지 못했습니다 (${escapeHtml(err.message)}). 파일 위치와 배포 상태를 확인해 주세요.`;
+      let lastError = '설정 파일을 찾을 수 없습니다.';
+
+      for (const path of GAMES_CONFIG_CANDIDATES) {
+        try {
+          const res = await fetch(`${path}?t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) {
+            lastError = `HTTP ${res.status} (${path})`;
+            continue;
+          }
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : (Array.isArray(data?.games) ? data.games : null);
+          if (!list) {
+            lastError = `JSON 형식 오류 (${path})`;
+            continue;
+          }
+          state.games = list;
+          loadingState.classList.add('hidden');
+          renderPortal();
+          return;
+        } catch (err) {
+          lastError = `${err.message} (${path})`;
+        }
       }
+
+      loadingState.classList.add('hidden');
+      errorState.classList.remove('hidden');
+      gameCountLabel.textContent = '로드 실패';
+      errorDetail.innerHTML = `<code>./assets/games-config.json</code> 파일을 불러오지 못했습니다 (${escapeHtml(lastError)}). 파일 위치와 배포 상태를 확인해 주세요.`;
     }
 
     searchInput.addEventListener('input', e => {
