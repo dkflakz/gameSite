@@ -1,5 +1,13 @@
 [
   {
+    "id": "pokeballl",
+    "title": "포켓볼",
+    "url": "https://dkflakz.github.io/pokeballl/",
+    "thumbnail": "./assets/thumbs/pokeballl.webp",
+    "category": "아케이드",
+    "description": "간단한 포켓볼입니다. 2인용도 가능합니다."
+  },
+  {
     "id": "sword_forge_gmae",
     "title": "천마대장간",
     "url": "https://dkflakz.github.io/sword_forge_gmae/",
