@@ -1,5 +1,13 @@
 [
   {
+    "id": "sword_forge_gmae",
+    "title": "천마대장간",
+    "url": "https://dkflakz.github.io/sword_forge_gmae/",
+    "thumbnail": "./assets/thumbs/sword_forge_gmae.webp",
+    "category": "아케이드",
+    "description": "간단한 대장간 운영 게임입니다."
+  },
+  {
     "id": "neonrider",
     "title": "네온라이더",
     "url": "https://dkflakz.github.io/neon-rider/",
