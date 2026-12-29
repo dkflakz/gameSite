@@ -18,7 +18,7 @@
   {
     "id": "life-upgrade",
     "title": "인생 강화하기",
-    "url": "https://life.example.com",
+    "url": "https://dkflakz.github.io/life_enhancement/",
     "thumbnail": "./assets/thumbs/life-upgrade.webp",
     "category": "시뮬레이션",
     "description": "선택과 확률로 인생 랭크를 끌어올리고 다양한 엔딩을 수집하는 인생 시뮬레이션입니다."
@@ -26,7 +26,7 @@
   {
     "id": "girl-runner",
     "title": "소녀 달리기",
-    "url": "https://runner.example.com",
+    "url": "https://dkflakz.github.io/girl_runner/",
     "thumbnail": "./assets/thumbs/girl-runner.webp",
     "category": "액션",
     "description": "도심 등굣길을 질주하며 장애물을 피하고 아이템을 모아 최고 기록에 도전하는 러너 게임입니다."
