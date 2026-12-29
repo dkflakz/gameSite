@@ -1,5 +1,21 @@
 [
   {
+    "id": "cut",
+    "title": "과일자르기",
+    "url": "https://dkflakz.github.io/cut/",
+    "thumbnail": "./assets/thumbs/cut.webp",
+    "category": "아케이드",
+    "description": "다 잘라버리는 게임입니다."
+  },
+  {
+    "id": "smash_range",
+    "title": "박살 사격장",
+    "url": "https://dkflakz.github.io/smash_range/",
+    "thumbnail": "./assets/thumbs/smash_range.webp",
+    "category": "액션",
+    "description": "그냥 생각없이 사격하는 게임입니다."
+  },
+  {
     "id": "pokeballl",
     "title": "포켓볼",
     "url": "https://dkflakz.github.io/pokeballl/",
