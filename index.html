@@ -6,9 +6,7 @@
   <title>PLAY ARCADE LAB</title>
   <meta name="description" content="설치 없이 브라우저에서 클릭 한 번으로 바로 즐기는 오리지널 인디 웹게임 포털" />
   <link rel="icon" href="data:," />
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -51,7 +49,6 @@
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
-  <!-- 상단 네비게이션 -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-navy-950/85 border-b border-slate-200 dark:border-navy-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="./" class="flex items-center gap-3 min-w-0">
@@ -79,9 +76,7 @@
     </div>
   </header>
 
-  <!-- 메인 콘텐츠 -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-    <!-- 히어로 배너 -->
     <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-purple-600 to-slate-900 text-white p-6 sm:p-10 shadow-xl">
       <div class="relative z-10 max-w-2xl space-y-3">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-sm border border-white/20">
@@ -99,7 +94,6 @@
       <div class="absolute right-20 -top-12 w-48 h-48 rounded-full bg-cyan-400/20 blur-3xl pointer-events-none"></div>
     </section>
 
-    <!-- 검색 & 카테고리 필터 -->
     <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div id="categoryFilters" class="flex flex-wrap items-center gap-2"></div>
       <div class="relative w-full lg:w-72 shrink-0">
@@ -116,17 +110,166 @@
       </div>
     </section>
 
-    <!-- 게임 카드 그리드 영역 -->
     <section>
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">전체 게임 라이브러리</h3>
         <span id="gameCountLabel" class="text-xs font-semibold text-slate-500 dark:text-slate-400">총 10개</span>
       </div>
 
-      <!-- 카드 그리드 -->
-      <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <!-- 초기 DOM 정적 폴백: JS가 실행되기 전이나 크롤러 접근 시에도 10개 카드가 즉시 표시됨 -->
+      <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="group card-hover flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700/80 hover:border-indigo-400 dark:hover:border-indigo-500/70 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10">
+          <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
+            <img src="./assets/thumbs/asmr.webp" alt="LUXURY ASMR STUDIO 썸네일" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            <span class="absolute top-3 left-3 z-20 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-slate-950/70 text-white backdrop-blur-sm border border-white/10">아케이드</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <h4 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">LUXURY ASMR STUDIO</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">다양하고 고급진 asmr 입니다</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 dark:border-navy-800">
+              <a href="https://dkflakz.github.io/asmr/" target="_blank" rel="noopener noreferrer" class="block w-full text-center px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-colors">플레이하기</a>
+            </div>
+          </div>
+        </article>
+        <article class="group card-hover flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700/80 hover:border-indigo-400 dark:hover:border-indigo-500/70 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10">
+          <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
+            <img src="./assets/thumbs/cut.webp" alt="과일자르기 썸네일" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            <span class="absolute top-3 left-3 z-20 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-slate-950/70 text-white backdrop-blur-sm border border-white/10">아케이드</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <h4 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">과일자르기</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">다 잘라버리는 게임입니다.</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 dark:border-navy-800">
+              <a href="https://dkflakz.github.io/cut/" target="_blank" rel="noopener noreferrer" class="block w-full text-center px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-colors">플레이하기</a>
+            </div>
+          </div>
+        </article>
+        <article class="group card-hover flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700/80 hover:border-indigo-400 dark:hover:border-indigo-500/70 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10">
+          <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
+            <img src="./assets/thumbs/smash_range.webp" alt="박살 사격장 썸네일" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            <span class="absolute top-3 left-3 z-20 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-slate-950/70 text-white backdrop-blur-sm border border-white/10">액션</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <h4 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">박살 사격장</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">그냥 생각없이 사격하는 게임입니다.</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 dark:border-navy-800">
+              <a href="https://dkflakz.github.io/smash_range/" target="_blank" rel="noopener noreferrer" class="block w-full text-center px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-colors">플레이하기</a>
+            </div>
+          </div>
+        </article>
+        <article class="group card-hover flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700/80 hover:border-indigo-400 dark:hover:border-indigo-500/70 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10">
+          <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
+            <img src="./assets/thumbs/pokeballl.webp" alt="포켓볼 썸네일" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            <span class="absolute top-3 left-3 z-20 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-slate-950/70 text-white backdrop-blur-sm border border-white/10">아케이드</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <h4 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">포켓볼</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">간단한 포켓볼입니다. 2인용도 가능합니다.</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 dark:border-navy-800">
+              <a href="https://dkflakz.github.io/pokeballl/" target="_blank" rel="noopener noreferrer" class="block w-full text-center px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-colors">플레이하기</a>
+            </div>
+          </div>
+        </article>
+        <article class="group card-hover flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700/80 hover:border-indigo-400 dark:hover:border-indigo-500/70 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10">
+          <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
+            <img src="./assets/thumbs/sword_forge_gmae.webp" alt="천마대장간 썸네일" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            <span class="absolute top-3 left-3 z-20 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-slate-950/70 text-white backdrop-blur-sm border border-white/10">아케이드</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <h4 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">천마대장간</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">간단한 대장간 운영 게임입니다.</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 dark:border-navy-800">
+              <a href="https://dkflakz.github.io/sword_forge_gmae/" target="_blank" rel="noopener noreferrer" class="block w-full text-center px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-colors">플레이하기</a>
+            </div>
+          </div>
+        </article>
+        <article class="group card-hover flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700/80 hover:border-indigo-400 dark:hover:border-indigo-500/70 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10">
+          <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
+            <img src="./assets/thumbs/neonrider.webp" alt="네온라이더 썸네일" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            <span class="absolute top-3 left-3 z-20 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-slate-950/70 text-white backdrop-blur-sm border border-white/10">액션</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <h4 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">네온라이더</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">감각적인 네온 라이더의 차량들을 피하며 질주하는 게임입니다.</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 dark:border-navy-800">
+              <a href="https://dkflakz.github.io/neon-rider/" target="_blank" rel="noopener noreferrer" class="block w-full text-center px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-colors">플레이하기</a>
+            </div>
+          </div>
+        </article>
+        <article class="group card-hover flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700/80 hover:border-indigo-400 dark:hover:border-indigo-500/70 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10">
+          <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
+            <img src="./assets/thumbs/landlord.webp" alt="대건물주 썸네일" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            <span class="absolute top-3 left-3 z-20 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-slate-950/70 text-white backdrop-blur-sm border border-white/10">시뮬레이션</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <h4 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">대건물주</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">월세 정산과 건물 증축, 알바 고용으로 최고의 빌딩 오너가 되는 경영 시뮬레이션입니다.</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 dark:border-navy-800">
+              <a href="https://dkflakz.github.io/Building_Tycoon/" target="_blank" rel="noopener noreferrer" class="block w-full text-center px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-colors">플레이하기</a>
+            </div>
+          </div>
+        </article>
+        <article class="group card-hover flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700/80 hover:border-indigo-400 dark:hover:border-indigo-500/70 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10">
+          <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
+            <img src="./assets/thumbs/life-upgrade.webp" alt="인생 강화하기 썸네일" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            <span class="absolute top-3 left-3 z-20 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-slate-950/70 text-white backdrop-blur-sm border border-white/10">시뮬레이션</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <h4 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">인생 강화하기</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">선택과 확률로 인생 랭크를 끌어올리고 다양한 엔딩을 수집하는 인생 시뮬레이션입니다.</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 dark:border-navy-800">
+              <a href="https://dkflakz.github.io/life_enhancement/" target="_blank" rel="noopener noreferrer" class="block w-full text-center px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-colors">플레이하기</a>
+            </div>
+          </div>
+        </article>
+        <article class="group card-hover flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700/80 hover:border-indigo-400 dark:hover:border-indigo-500/70 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10">
+          <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
+            <img src="./assets/thumbs/girl-runner.webp" alt="소녀 달리기 썸네일" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            <span class="absolute top-3 left-3 z-20 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-slate-950/70 text-white backdrop-blur-sm border border-white/10">액션</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <h4 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">소녀 달리기</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">도심 등굣길을 질주하며 장애물을 피하고 아이템을 모아 최고 기록에 도전하는 러너 게임입니다.</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 dark:border-navy-800">
+              <a href="https://dkflakz.github.io/girl_runner/" target="_blank" rel="noopener noreferrer" class="block w-full text-center px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-colors">플레이하기</a>
+            </div>
+          </div>
+        </article>
+        <article class="group card-hover flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700/80 hover:border-indigo-400 dark:hover:border-indigo-500/70 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10">
+          <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
+            <img src="./assets/thumbs/last-war-bridge.webp" alt="라스트 워 브릿지 서바이벌 썸네일" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            <span class="absolute top-3 left-3 z-20 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-slate-950/70 text-white backdrop-blur-sm border border-white/10">아케이드</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <h4 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">라스트 워 브릿지 서바이벌</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">몰려오는 적을 막아내고 지원 스킬과 업그레이드로 최후의 적을 쓰러뜨리는 서바이벌 게임입니다.</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 dark:border-navy-800">
+              <a href="https://dkflakz.github.io/war-shooter/" target="_blank" rel="noopener noreferrer" class="block w-full text-center px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-colors">플레이하기</a>
+            </div>
+          </div>
+        </article>
+      </div>
 
-      <!-- 빈 검색 결과 -->
       <div id="emptyState" class="hidden py-16 text-center rounded-2xl border border-dashed border-slate-300 dark:border-navy-700 bg-white/50 dark:bg-navy-900/40">
         <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">조건에 맞는 게임이 없습니다.</p>
         <p class="text-xs text-slate-400 mt-1">검색어를 지우거나 다른 카테고리를 선택해 보세요.</p>
@@ -134,413 +277,422 @@
     </section>
   </main>
 
-  <!-- 푸터 -->
   <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-8 border-t border-slate-200 dark:border-navy-800 text-center text-xs text-slate-500 dark:text-slate-400">
-    <p>© <span id="year"></span> PLAY ARCADE LAB · All rights reserved.</p>
+    <p>© <span id="year">2026</span> PLAY ARCADE LAB · All rights reserved.</p>
   </footer>
 
   <script>
-    const GAMES_CONFIG_CANDIDATES = [
-      './assets/games-config.json',
-      './games-config.json',
-      './games.json'
-    ];
-    const THEME_KEY = 'play_arcade_lab_portal_theme';
+    (function () {
+      var GAMES_CONFIG_CANDIDATES = [
+        './assets/games-config.json',
+        './games-config.json',
+        './games.json'
+      ];
+      var THEME_KEY = 'play_arcade_lab_portal_theme';
 
-    // fetch 지연/실패 시에도 빈 화면이 뜨지 않도록 하는 정적 폴백 게임 목록
-    const FALLBACK_GAMES = [
-      {
-        id: 'asmr',
-        title: 'LUXURY ASMR STUDIO',
-        url: 'https://dkflakz.github.io/asmr/',
-        thumbnail: './assets/thumbs/asmr.webp',
-        category: '아케이드',
-        description: '다양하고 고급진 asmr 입니다'
-      },
-      {
-        id: 'cut',
-        title: '과일자르기',
-        url: 'https://dkflakz.github.io/cut/',
-        thumbnail: './assets/thumbs/cut.webp',
-        category: '아케이드',
-        description: '다 잘라버리는 게임입니다.'
-      },
-      {
-        id: 'smash_range',
-        title: '박살 사격장',
-        url: 'https://dkflakz.github.io/smash_range/',
-        thumbnail: './assets/thumbs/smash_range.webp',
-        category: '액션',
-        description: '그냥 생각없이 사격하는 게임입니다.'
-      },
-      {
-        id: 'pokeballl',
-        title: '포켓볼',
-        url: 'https://dkflakz.github.io/pokeballl/',
-        thumbnail: './assets/thumbs/pokeballl.webp',
-        category: '아케이드',
-        description: '간단한 포켓볼입니다. 2인용도 가능합니다.'
-      },
-      {
-        id: 'sword_forge_gmae',
-        title: '천마대장간',
-        url: 'https://dkflakz.github.io/sword_forge_gmae/',
-        thumbnail: './assets/thumbs/sword_forge_gmae.webp',
-        category: '아케이드',
-        description: '간단한 대장간 운영 게임입니다.'
-      },
-      {
-        id: 'neonrider',
-        title: '네온라이더',
-        url: 'https://dkflakz.github.io/neon-rider/',
-        thumbnail: './assets/thumbs/neonrider.webp',
-        category: '액션',
-        description: '감각적인 네온 라이더의 차량들을 피하며 질주하는 게임입니다.'
-      },
-      {
-        id: 'landlord',
-        title: '대건물주',
-        url: 'https://dkflakz.github.io/Building_Tycoon/',
-        thumbnail: './assets/thumbs/landlord.webp',
-        category: '시뮬레이션',
-        description: '월세 정산과 건물 증축, 알바 고용으로 최고의 빌딩 오너가 되는 경영 시뮬레이션입니다.'
-      },
-      {
-        id: 'life-upgrade',
-        title: '인생 강화하기',
-        url: 'https://dkflakz.github.io/life_enhancement/',
-        thumbnail: './assets/thumbs/life-upgrade.webp',
-        category: '시뮬레이션',
-        description: '선택과 확률로 인생 랭크를 끌어올리고 다양한 엔딩을 수집하는 인생 시뮬레이션입니다.'
-      },
-      {
-        id: 'girl-runner',
-        title: '소녀 달리기',
-        url: 'https://dkflakz.github.io/girl_runner/',
-        thumbnail: './assets/thumbs/girl-runner.webp',
-        category: '액션',
-        description: '도심 등굣길을 질주하며 장애물을 피하고 아이템을 모아 최고 기록에 도전하는 러너 게임입니다.'
-      },
-      {
-        id: 'last-war-bridge',
-        title: '라스트 워 브릿지 서바이벌',
-        url: 'https://dkflakz.github.io/war-shooter/',
-        thumbnail: './assets/thumbs/last-war-bridge.webp',
-        category: '아케이드',
-        description: '몰려오는 적을 막아내고 지원 스킬과 업그레이드로 최후의 적을 쓰러뜨리는 서바이벌 게임입니다.'
-      }
-    ];
+      var FALLBACK_GAMES = [
+  {
+    "id": "asmr",
+    "title": "LUXURY ASMR STUDIO",
+    "url": "https://dkflakz.github.io/asmr/",
+    "thumbnail": "./assets/thumbs/asmr.webp",
+    "category": "아케이드",
+    "description": "다양하고 고급진 asmr 입니다"
+  },
+  {
+    "id": "cut",
+    "title": "과일자르기",
+    "url": "https://dkflakz.github.io/cut/",
+    "thumbnail": "./assets/thumbs/cut.webp",
+    "category": "아케이드",
+    "description": "다 잘라버리는 게임입니다."
+  },
+  {
+    "id": "smash_range",
+    "title": "박살 사격장",
+    "url": "https://dkflakz.github.io/smash_range/",
+    "thumbnail": "./assets/thumbs/smash_range.webp",
+    "category": "액션",
+    "description": "그냥 생각없이 사격하는 게임입니다."
+  },
+  {
+    "id": "pokeballl",
+    "title": "포켓볼",
+    "url": "https://dkflakz.github.io/pokeballl/",
+    "thumbnail": "./assets/thumbs/pokeballl.webp",
+    "category": "아케이드",
+    "description": "간단한 포켓볼입니다. 2인용도 가능합니다."
+  },
+  {
+    "id": "sword_forge_gmae",
+    "title": "천마대장간",
+    "url": "https://dkflakz.github.io/sword_forge_gmae/",
+    "thumbnail": "./assets/thumbs/sword_forge_gmae.webp",
+    "category": "아케이드",
+    "description": "간단한 대장간 운영 게임입니다."
+  },
+  {
+    "id": "neonrider",
+    "title": "네온라이더",
+    "url": "https://dkflakz.github.io/neon-rider/",
+    "thumbnail": "./assets/thumbs/neonrider.webp",
+    "category": "액션",
+    "description": "감각적인 네온 라이더의 차량들을 피하며 질주하는 게임입니다."
+  },
+  {
+    "id": "landlord",
+    "title": "대건물주",
+    "url": "https://dkflakz.github.io/Building_Tycoon/",
+    "thumbnail": "./assets/thumbs/landlord.webp",
+    "category": "시뮬레이션",
+    "description": "월세 정산과 건물 증축, 알바 고용으로 최고의 빌딩 오너가 되는 경영 시뮬레이션입니다."
+  },
+  {
+    "id": "life-upgrade",
+    "title": "인생 강화하기",
+    "url": "https://dkflakz.github.io/life_enhancement/",
+    "thumbnail": "./assets/thumbs/life-upgrade.webp",
+    "category": "시뮬레이션",
+    "description": "선택과 확률로 인생 랭크를 끌어올리고 다양한 엔딩을 수집하는 인생 시뮬레이션입니다."
+  },
+  {
+    "id": "girl-runner",
+    "title": "소녀 달리기",
+    "url": "https://dkflakz.github.io/girl_runner/",
+    "thumbnail": "./assets/thumbs/girl-runner.webp",
+    "category": "액션",
+    "description": "도심 등굣길을 질주하며 장애물을 피하고 아이템을 모아 최고 기록에 도전하는 러너 게임입니다."
+  },
+  {
+    "id": "last-war-bridge",
+    "title": "라스트 워 브릿지 서바이벌",
+    "url": "https://dkflakz.github.io/war-shooter/",
+    "thumbnail": "./assets/thumbs/last-war-bridge.webp",
+    "category": "아케이드",
+    "description": "몰려오는 적을 막아내고 지원 스킬과 업그레이드로 최후의 적을 쓰러뜨리는 서바이벌 게임입니다."
+  }
+];
 
-    // 카테고리별 SVG 폴백 프리셋
-    const SVG_PRESETS = {
-      '시뮬레이션': {
-        gradient: 'from-amber-500 via-orange-600 to-slate-900',
-        svg: '<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none"><rect x="14" y="10" width="36" height="46" rx="4" fill="rgba(255,255,255,0.18)" stroke="white" stroke-width="2.5"/><path d="M22 20h6M36 20h6M22 30h6M36 30h6M22 40h6M36 40h6" stroke="white" stroke-width="3" stroke-linecap="round"/><rect x="27" y="46" width="10" height="10" rx="1.5" fill="white"/></svg>'
-      },
-      '액션': {
-        gradient: 'from-pink-500 via-rose-500 to-indigo-900',
-        svg: '<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none"><circle cx="38" cy="14" r="6" fill="white"/><path d="M20 26l12-2 8 8-6 10 10 10M24 38l-10 8M32 24l-8 14" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-      },
-      '아케이드': {
-        gradient: 'from-sky-500 via-blue-700 to-slate-950',
-        svg: '<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none"><rect x="10" y="18" width="44" height="28" rx="10" fill="rgba(255,255,255,0.18)" stroke="white" stroke-width="2.5"/><path d="M22 26v12M16 32h12" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="29" r="2.5" fill="white"/><circle cx="47" cy="35" r="2.5" fill="white"/></svg>'
-      },
-      '퍼즐': {
-        gradient: 'from-emerald-500 via-teal-600 to-cyan-900',
-        svg: '<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none"><path d="M22 14h10a4 4 0 1 1 0 8h10v10a4 4 0 1 1 8 0v10H14V22h8v-8z" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="2.5" stroke-linejoin="round"/></svg>'
-      },
-      '유틸리티': {
-        gradient: 'from-indigo-500 via-violet-600 to-slate-900',
-        svg: '<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="14" stroke="white" stroke-width="3" fill="rgba(255,255,255,0.15)"/><circle cx="32" cy="32" r="5" fill="white"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8" stroke="white" stroke-width="3.5" stroke-linecap="round"/></svg>'
-      }
-    };
-
-    const state = {
-      games: FALLBACK_GAMES.slice(),
-      activeCategory: '전체',
-      searchQuery: ''
-    };
-
-    const emptyState = document.getElementById('emptyState');
-    const gamesGrid = document.getElementById('gamesGrid');
-    const categoryFilters = document.getElementById('categoryFilters');
-    const gameCountLabel = document.getElementById('gameCountLabel');
-    const searchInput = document.getElementById('searchInput');
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    function initTheme() {
-      const saved = localStorage.getItem(THEME_KEY);
-      if (saved === 'light') {
-        document.documentElement.classList.remove('dark');
-      } else {
-        document.documentElement.classList.add('dark');
-      }
-      document.getElementById('themeToggleBtn').addEventListener('click', function () {
-        const isDark = document.documentElement.classList.toggle('dark');
-        localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
-      });
-    }
-
-    function escapeHtml(str) {
-      return String(str == null ? '' : str)
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
-    }
-
-    function buildSvgFallbackHtml(category, title) {
-      const preset = SVG_PRESETS[category] || SVG_PRESETS['아케이드'];
-      return (
-        '<div class="w-full h-full bg-gradient-to-br ' + preset.gradient + ' flex flex-col items-center justify-center relative overflow-hidden gap-2 p-4 text-center">' +
-          '<div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.22),transparent_60%)]"></div>' +
-          '<div class="relative z-10">' + preset.svg + '</div>' +
-          '<span class="relative z-10 text-xs font-bold text-white/90 truncate max-w-full">' + escapeHtml(title || 'GAME') + '</span>' +
-        '</div>'
-      );
-    }
-
-    function getThumbCandidates(game) {
-      const list = [];
-      const raw = String(game.thumbnail || '').trim();
-      const id = String(game.id || '').trim();
-
-      if (raw) {
-        if (/^(https?:)?\/\//i.test(raw) || raw.indexOf('data:') === 0) {
-          return [raw];
+      var SVG_PRESETS = {
+        '시뮬레이션': {
+          gradient: 'from-amber-500 via-orange-600 to-slate-900',
+          svg: '<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none"><rect x="14" y="10" width="36" height="46" rx="4" fill="rgba(255,255,255,0.18)" stroke="white" stroke-width="2.5"/><path d="M22 20h6M36 20h6M22 30h6M36 30h6M22 40h6M36 40h6" stroke="white" stroke-width="3" stroke-linecap="round"/><rect x="27" y="46" width="10" height="10" rx="1.5" fill="white"/></svg>'
+        },
+        '액션': {
+          gradient: 'from-pink-500 via-rose-500 to-indigo-900',
+          svg: '<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none"><circle cx="38" cy="14" r="6" fill="white"/><path d="M20 26l12-2 8 8-6 10 10 10M24 38l-10 8M32 24l-8 14" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        },
+        '아케이드': {
+          gradient: 'from-sky-500 via-blue-700 to-slate-950',
+          svg: '<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none"><rect x="10" y="18" width="44" height="28" rx="10" fill="rgba(255,255,255,0.18)" stroke="white" stroke-width="2.5"/><path d="M22 26v12M16 32h12" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="29" r="2.5" fill="white"/><circle cx="47" cy="35" r="2.5" fill="white"/></svg>'
+        },
+        '퍼즐': {
+          gradient: 'from-emerald-500 via-teal-600 to-cyan-900',
+          svg: '<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none"><path d="M22 14h10a4 4 0 1 1 0 8h10v10a4 4 0 1 1 8 0v10H14V22h8v-8z" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="2.5" stroke-linejoin="round"/></svg>'
+        },
+        '유틸리티': {
+          gradient: 'from-indigo-500 via-violet-600 to-slate-900',
+          svg: '<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="14" stroke="white" stroke-width="3" fill="rgba(255,255,255,0.15)"/><circle cx="32" cy="32" r="5" fill="white"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8" stroke="white" stroke-width="3.5" stroke-linecap="round"/></svg>'
         }
-        list.push(raw);
-        if (raw.indexOf('./thumbs/') === 0) {
-          list.push('./assets/' + raw.slice(2));
-        } else if (raw.indexOf('thumbs/') === 0) {
-          list.push('./assets/' + raw);
-        }
-        if (raw.indexOf('./assets/thumbs/') === 0) {
-          list.push('./' + raw.slice('./assets/'.length));
-        } else if (raw.indexOf('assets/thumbs/') === 0) {
-          list.push('./' + raw.slice('assets/'.length));
+      };
+
+      var state = {
+        games: FALLBACK_GAMES.slice(),
+        activeCategory: '전체',
+        searchQuery: ''
+      };
+
+      var emptyState = document.getElementById('emptyState');
+      var gamesGrid = document.getElementById('gamesGrid');
+      var categoryFilters = document.getElementById('categoryFilters');
+      var gameCountLabel = document.getElementById('gameCountLabel');
+      var searchInput = document.getElementById('searchInput');
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      function initTheme() {
+        try {
+          var saved = localStorage.getItem(THEME_KEY);
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+        var btn = document.getElementById('themeToggleBtn');
+        if (btn) {
+          btn.addEventListener('click', function () {
+            var isDark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+          });
         }
       }
 
-      if (id) {
-        list.push(
-          './assets/thumbs/' + id + '.webp',
-          './thumbs/' + id + '.webp',
-          './assets/thumbs/' + id + '.png',
-          './assets/thumbs/' + id + '.jpg'
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function buildSvgFallbackHtml(category, title) {
+        var preset = SVG_PRESETS[category] || SVG_PRESETS['아케이드'];
+        return (
+          '<div class="w-full h-full bg-gradient-to-br ' + preset.gradient + ' flex flex-col items-center justify-center relative overflow-hidden gap-2 p-4 text-center">' +
+            '<div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.22),transparent_60%)]"></div>' +
+            '<div class="relative z-10">' + preset.svg + '</div>' +
+            '<span class="relative z-10 text-xs font-bold text-white/90 truncate max-w-full">' + escapeHtml(title || 'GAME') + '</span>' +
+          '</div>'
         );
       }
 
-      const unique = [];
-      for (let i = 0; i < list.length; i++) {
-        if (unique.indexOf(list[i]) === -1) unique.push(list[i]);
+      function getThumbCandidates(game) {
+        var list = [];
+        var raw = String(game.thumbnail || '').trim();
+        var id = String(game.id || '').trim();
+
+        if (raw) {
+          if (raw.indexOf('http://') === 0 || raw.indexOf('https://') === 0 || raw.indexOf('//') === 0 || raw.indexOf('data:') === 0) {
+            return [raw];
+          }
+          list.push(raw);
+          if (raw.indexOf('./thumbs/') === 0) {
+            list.push('./assets/' + raw.slice(2));
+          } else if (raw.indexOf('thumbs/') === 0) {
+            list.push('./assets/' + raw);
+          }
+          if (raw.indexOf('./assets/thumbs/') === 0) {
+            list.push('./' + raw.slice('./assets/'.length));
+          } else if (raw.indexOf('assets/thumbs/') === 0) {
+            list.push('./' + raw.slice('assets/'.length));
+          }
+        }
+
+        if (id) {
+          list.push(
+            './assets/thumbs/' + id + '.webp',
+            './thumbs/' + id + '.webp',
+            './assets/thumbs/' + id + '.png',
+            './assets/thumbs/' + id + '.jpg'
+          );
+        }
+
+        var unique = [];
+        for (var i = 0; i < list.length; i++) {
+          if (unique.indexOf(list[i]) === -1) unique.push(list[i]);
+        }
+        return unique;
       }
-      return unique;
-    }
 
-    function loadThumbWithFallback(imgEl, fallbackEl, game) {
-      const candidates = getThumbCandidates(game);
-      let idx = 0;
+      function loadThumbWithFallback(imgEl, fallbackEl, game) {
+        var candidates = getThumbCandidates(game);
+        var idx = 0;
 
-      function showFallback() {
-        imgEl.style.display = 'none';
-        fallbackEl.style.display = 'block';
-      }
+        function showFallback() {
+          imgEl.style.display = 'none';
+          fallbackEl.style.display = 'block';
+        }
 
-      function tryNext() {
-        if (idx >= candidates.length) {
+        function tryNext() {
+          if (idx >= candidates.length) {
+            showFallback();
+            return;
+          }
+          var url = candidates[idx++];
+          var tester = new Image();
+          tester.onload = function () {
+            imgEl.src = url;
+            imgEl.style.display = 'block';
+            fallbackEl.style.display = 'none';
+          };
+          tester.onerror = tryNext;
+          tester.src = url + (url.indexOf('?') === -1 ? '?' : '&') + 'v=' + Date.now();
+        }
+
+        if (candidates.length === 0) {
           showFallback();
           return;
         }
-        const url = candidates[idx++];
-        const tester = new Image();
-        tester.onload = function () {
-          imgEl.src = url;
-          imgEl.style.display = 'block';
-          fallbackEl.style.display = 'none';
-        };
-        tester.onerror = tryNext;
-        tester.src = url + (url.indexOf('?') === -1 ? '?' : '&') + 'v=' + Date.now();
+        tryNext();
       }
 
-      if (candidates.length === 0) {
-        showFallback();
-        return;
+      function renderCategoryChips() {
+        var catSet = [];
+        for (var i = 0; i < state.games.length; i++) {
+          var c = String(state.games[i].category || '').trim();
+          if (c && catSet.indexOf(c) === -1) catSet.push(c);
+        }
+        var categories = ['전체'].concat(catSet);
+        if (categories.indexOf(state.activeCategory) === -1) state.activeCategory = '전체';
+
+        categoryFilters.innerHTML = categories.map(function (cat) {
+          var active = cat === state.activeCategory;
+          var cls = active
+            ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20'
+            : 'bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-navy-700 hover:border-indigo-400';
+          return '<button type="button" data-cat="' + escapeHtml(cat) + '" class="cat-chip px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-colors ' + cls + '">' + escapeHtml(cat) + '</button>';
+        }).join('');
+
+        var buttons = categoryFilters.querySelectorAll('.cat-chip');
+        for (var j = 0; j < buttons.length; j++) {
+          buttons[j].addEventListener('click', function () {
+            state.activeCategory = this.getAttribute('data-cat');
+            renderPortal();
+          });
+        }
       }
-      tryNext();
-    }
 
-    function renderCategoryChips() {
-      const catSet = [];
-      for (let i = 0; i < state.games.length; i++) {
-        const c = String(state.games[i].category || '').trim();
-        if (c && catSet.indexOf(c) === -1) catSet.push(c);
+      function renderPortal() {
+        renderCategoryChips();
+        var q = state.searchQuery.trim().toLowerCase();
+
+        var filtered = state.games.filter(function (g) {
+          var matchCat = state.activeCategory === '전체' || String(g.category || '').trim() === state.activeCategory;
+          var matchQ = !q ||
+            String(g.title || '').toLowerCase().indexOf(q) !== -1 ||
+            String(g.description || '').toLowerCase().indexOf(q) !== -1 ||
+            String(g.id || '').toLowerCase().indexOf(q) !== -1;
+          return matchCat && matchQ;
+        });
+
+        gameCountLabel.textContent = '총 ' + filtered.length + '개';
+        gamesGrid.innerHTML = '';
+
+        if (filtered.length === 0) {
+          gamesGrid.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        gamesGrid.classList.remove('hidden');
+
+        for (var i = 0; i < filtered.length; i++) {
+          var game = filtered[i];
+          var card = document.createElement('article');
+          card.className = 'group card-hover flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700/80 hover:border-indigo-400 dark:hover:border-indigo-500/70 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10';
+
+          var categoryLabel = String(game.category || '').trim() || '아케이드';
+          var hasUrl = Boolean(game.url && String(game.url).trim());
+
+          var thumbWrap = document.createElement('div');
+          thumbWrap.className = 'relative aspect-video w-full overflow-hidden bg-slate-900';
+
+          var imgEl = document.createElement('img');
+          imgEl.alt = (game.title || '게임') + ' 썸네일';
+          imgEl.loading = 'lazy';
+          imgEl.className = 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-105';
+          imgEl.style.display = 'none';
+
+          var fallbackEl = document.createElement('div');
+          fallbackEl.className = 'w-full h-full';
+          fallbackEl.innerHTML = buildSvgFallbackHtml(categoryLabel, game.title);
+
+          var badge = document.createElement('span');
+          badge.className = 'absolute top-3 left-3 z-20 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-slate-950/70 text-white backdrop-blur-sm border border-white/10';
+          badge.textContent = categoryLabel;
+
+          thumbWrap.appendChild(imgEl);
+          thumbWrap.appendChild(fallbackEl);
+          thumbWrap.appendChild(badge);
+
+          loadThumbWithFallback(imgEl, fallbackEl, game);
+
+          var body = document.createElement('div');
+          body.className = 'p-5 flex-1 flex flex-col justify-between gap-4';
+
+          var textBox = document.createElement('div');
+          textBox.className = 'space-y-1.5';
+
+          var titleEl = document.createElement('h4');
+          titleEl.className = 'text-base font-extrabold text-slate-900 dark:text-white leading-snug';
+          titleEl.textContent = game.title || '제목 없음';
+          textBox.appendChild(titleEl);
+
+          if (game.description && String(game.description).trim()) {
+            var descEl = document.createElement('p');
+            descEl.className = 'text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2';
+            descEl.textContent = game.description;
+            textBox.appendChild(descEl);
+          }
+
+          var actionWrap = document.createElement('div');
+          actionWrap.className = 'pt-3 border-t border-slate-100 dark:border-navy-800';
+
+          if (hasUrl) {
+            var playLink = document.createElement('a');
+            playLink.href = game.url;
+            playLink.target = '_blank';
+            playLink.rel = 'noopener noreferrer';
+            playLink.className = 'block w-full text-center px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-colors';
+            playLink.textContent = '플레이하기';
+            actionWrap.appendChild(playLink);
+          } else {
+            var disabledBtn = document.createElement('button');
+            disabledBtn.type = 'button';
+            disabledBtn.disabled = true;
+            disabledBtn.className = 'block w-full text-center px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-slate-200 dark:bg-navy-800 text-slate-400 cursor-not-allowed';
+            disabledBtn.textContent = '링크 준비 중';
+            actionWrap.appendChild(disabledBtn);
+          }
+
+          body.appendChild(textBox);
+          body.appendChild(actionWrap);
+          card.appendChild(thumbWrap);
+          card.appendChild(body);
+          gamesGrid.appendChild(card);
+        }
       }
-      const categories = ['전체'].concat(catSet);
-      if (categories.indexOf(state.activeCategory) === -1) state.activeCategory = '전체';
 
-      categoryFilters.innerHTML = categories.map(function (cat) {
-        const active = cat === state.activeCategory;
-        const cls = active
-          ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20'
-          : 'bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-navy-700 hover:border-indigo-400';
-        return '<button type="button" data-cat="' + escapeHtml(cat) + '" class="cat-chip px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-colors ' + cls + '">' + escapeHtml(cat) + '</button>';
-      }).join('');
+      function extractGameList(data) {
+        var raw = null;
+        if (Array.isArray(data)) raw = data;
+        else if (data && Array.isArray(data.games)) raw = data.games;
+        else if (data && Array.isArray(data.items)) raw = data.items;
+        if (!raw) return null;
+        var valid = raw.filter(function (item) {
+          return item && typeof item === 'object' && item.title;
+        });
+        return valid.length > 0 ? valid : null;
+      }
 
-      const buttons = categoryFilters.querySelectorAll('.cat-chip');
-      for (let i = 0; i < buttons.length; i++) {
-        buttons[i].addEventListener('click', function () {
-          state.activeCategory = this.getAttribute('data-cat');
+      function loadGamesConfig() {
+        renderPortal();
+
+        var idx = 0;
+        function tryNext() {
+          if (idx >= GAMES_CONFIG_CANDIDATES.length) return;
+          var path = GAMES_CONFIG_CANDIDATES[idx++];
+          fetch(path + '?t=' + Date.now(), { cache: 'no-store' })
+            .then(function (res) {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.json();
+            })
+            .then(function (data) {
+              var list = extractGameList(data);
+              if (!list) throw new Error('Invalid JSON');
+              state.games = list;
+              renderPortal();
+            })
+            .catch(function () {
+              tryNext();
+            });
+        }
+        tryNext();
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function (e) {
+          state.searchQuery = e.target.value;
           renderPortal();
         });
       }
-    }
 
-    function renderPortal() {
-      renderCategoryChips();
-      const q = state.searchQuery.trim().toLowerCase();
-
-      const filtered = state.games.filter(function (g) {
-        const matchCat = state.activeCategory === '전체' || String(g.category || '').trim() === state.activeCategory;
-        const matchQ = !q ||
-          String(g.title || '').toLowerCase().indexOf(q) !== -1 ||
-          String(g.description || '').toLowerCase().indexOf(q) !== -1 ||
-          String(g.id || '').toLowerCase().indexOf(q) !== -1;
-        return matchCat && matchQ;
-      });
-
-      gameCountLabel.textContent = '총 ' + filtered.length + '개';
-      gamesGrid.innerHTML = '';
-
-      if (filtered.length === 0) {
-        gamesGrid.classList.add('hidden');
-        emptyState.classList.remove('hidden');
-        return;
-      }
-
-      emptyState.classList.add('hidden');
-      gamesGrid.classList.remove('hidden');
-
-      for (let i = 0; i < filtered.length; i++) {
-        const game = filtered[i];
-        const card = document.createElement('article');
-        card.className = 'group card-hover flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700/80 hover:border-indigo-400 dark:hover:border-indigo-500/70 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10';
-
-        const categoryLabel = String(game.category || '').trim() || '아케이드';
-        const hasUrl = Boolean(game.url && String(game.url).trim());
-
-        const thumbWrap = document.createElement('div');
-        thumbWrap.className = 'relative aspect-video w-full overflow-hidden bg-slate-900';
-
-        const imgEl = document.createElement('img');
-        imgEl.alt = (game.title || '게임') + ' 썸네일';
-        imgEl.loading = 'lazy';
-        imgEl.className = 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-105';
-        imgEl.style.display = 'none';
-
-        const fallbackEl = document.createElement('div');
-        fallbackEl.className = 'w-full h-full';
-        fallbackEl.innerHTML = buildSvgFallbackHtml(categoryLabel, game.title);
-
-        const badge = document.createElement('span');
-        badge.className = 'absolute top-3 left-3 z-20 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-slate-950/70 text-white backdrop-blur-sm border border-white/10';
-        badge.textContent = categoryLabel;
-
-        thumbWrap.appendChild(imgEl);
-        thumbWrap.appendChild(fallbackEl);
-        thumbWrap.appendChild(badge);
-
-        loadThumbWithFallback(imgEl, fallbackEl, game);
-
-        const body = document.createElement('div');
-        body.className = 'p-5 flex-1 flex flex-col justify-between gap-4';
-
-        const textBox = document.createElement('div');
-        textBox.className = 'space-y-1.5';
-
-        const titleEl = document.createElement('h4');
-        titleEl.className = 'text-base font-extrabold text-slate-900 dark:text-white leading-snug';
-        titleEl.textContent = game.title || '제목 없음';
-        textBox.appendChild(titleEl);
-
-        if (game.description && String(game.description).trim()) {
-          const descEl = document.createElement('p');
-          descEl.className = 'text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2';
-          descEl.textContent = game.description;
-          textBox.appendChild(descEl);
-        }
-
-        const actionWrap = document.createElement('div');
-        actionWrap.className = 'pt-3 border-t border-slate-100 dark:border-navy-800';
-
-        if (hasUrl) {
-          const playLink = document.createElement('a');
-          playLink.href = game.url;
-          playLink.target = '_blank';
-          playLink.rel = 'noopener noreferrer';
-          playLink.className = 'block w-full text-center px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-colors';
-          playLink.textContent = '플레이하기';
-          actionWrap.appendChild(playLink);
-        } else {
-          const disabledBtn = document.createElement('button');
-          disabledBtn.type = 'button';
-          disabledBtn.disabled = true;
-          disabledBtn.className = 'block w-full text-center px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-slate-200 dark:bg-navy-800 text-slate-400 cursor-not-allowed';
-          disabledBtn.textContent = '링크 준비 중';
-          actionWrap.appendChild(disabledBtn);
-        }
-
-        body.appendChild(textBox);
-        body.appendChild(actionWrap);
-        card.appendChild(thumbWrap);
-        card.appendChild(body);
-        gamesGrid.appendChild(card);
-      }
-    }
-
-    function extractGameList(data) {
-      if (Array.isArray(data)) return data;
-      if (data && Array.isArray(data.games)) return data.games;
-      if (data && Array.isArray(data.items)) return data.items;
-      return null;
-    }
-
-    function loadGamesConfig() {
-      // 1. 초기 화면이 비지 않도록 정적 폴백 목록을 즉시 렌더링
-      renderPortal();
-
-      // 2. 이후 실제 JSON 파일을 후보 순서대로 조회해 성공 시 최신 목록으로 교체
-      let idx = 0;
-      function tryNext() {
-        if (idx >= GAMES_CONFIG_CANDIDATES.length) return;
-        const path = GAMES_CONFIG_CANDIDATES[idx++];
-        fetch(path + '?t=' + Date.now(), { cache: 'no-store' })
-          .then(function (res) {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            return res.json();
-          })
-          .then(function (data) {
-            const list = extractGameList(data);
-            if (!list || list.length === 0) throw new Error('Invalid JSON');
-            state.games = list;
-            renderPortal();
-          })
-          .catch(function () {
-            tryNext();
-          });
-      }
-      tryNext();
-    }
-
-    searchInput.addEventListener('input', function (e) {
-      state.searchQuery = e.target.value;
-      renderPortal();
-    });
-
-    initTheme();
-    loadGamesConfig();
+      initTheme();
+      loadGamesConfig();
+    })();
   </script>
 </body>
 </html>
