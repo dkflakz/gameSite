@@ -1,5 +1,13 @@
 [
   {
+    "id": "asmr",
+    "title": "LUXURY ASMR STUDIO",
+    "url": "https://dkflakz.github.io/asmr/",
+    "thumbnail": "./assets/thumbs/asmr.webp",
+    "category": "아케이드",
+    "description": "다양하고 고급진 asmr 입니다"
+  },
+  {
     "id": "cut",
     "title": "과일자르기",
     "url": "https://dkflakz.github.io/cut/",
