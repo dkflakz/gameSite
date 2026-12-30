@@ -5,7 +5,7 @@
     "url": "https://dkflakz.github.io/asmr/",
     "thumbnail": "./assets/thumbs/asmr.webp",
     "category": "아케이드",
-    "description": "다양하고 고급진 asmr 입니다"
+    "description": "다양한 고급 사운드와 시각적 인터랙션을 조합해 나만의 힐링 사운드스케이프를 즐길 수 있는 인터랙티브 ASMR 스튜디오입니다. 복잡한 조작 없이 클릭과 터치만으로 편안한 휴식과 집중 환경을 만들어 보세요."
   },
   {
     "id": "cut",
@@ -13,7 +13,7 @@
     "url": "https://dkflakz.github.io/cut/",
     "thumbnail": "./assets/thumbs/cut.webp",
     "category": "아케이드",
-    "description": "다 잘라버리는 게임입니다."
+    "description": "화면 위로 튀어 오르는 과일들을 빠른 슬라이스로 연속 베어내며 콤보 점수를 쌓는 스피드 아케이드 게임입니다. 폭탄을 피해 타이밍 좋게 여러 과일을 한 번에 자를수록 더 높은 최고 기록에 도전할 수 있습니다."
   },
   {
     "id": "smash_range",
@@ -21,7 +21,7 @@
     "url": "https://dkflakz.github.io/smash_range/",
     "thumbnail": "./assets/thumbs/smash_range.webp",
     "category": "액션",
-    "description": "그냥 생각없이 사격하는 게임입니다."
+    "description": "다양한 화기와 전탄 폭격으로 사격장 안의 오브젝트와 초대형 구조물을 통쾌하게 부수는 스트레스 해소용 파괴 슈팅 게임입니다. 3D 원근 사격장, 자이언트 브레이커, 타임어택 등 다채로운 모드를 브라우저에서 바로 즐길 수 있습니다."
   },
   {
     "id": "pokeballl",
@@ -29,7 +29,7 @@
     "url": "https://dkflakz.github.io/pokeballl/",
     "thumbnail": "./assets/thumbs/pokeballl.webp",
     "category": "아케이드",
-    "description": "간단한 포켓볼입니다. 2인용도 가능합니다."
+    "description": "직관적인 각도 조준과 파워 조절로 누구나 가볍게 즐길 수 있는 클래식 포켓볼 당구 게임입니다. 혼자 연습하는 1인 플레이는 물론, 한 화면에서 친구와 번갈아 대결하는 2인용 매치까지 지원합니다."
   },
   {
     "id": "sword_forge_gmae",
@@ -37,7 +37,7 @@
     "url": "https://dkflakz.github.io/sword_forge_gmae/",
     "thumbnail": "./assets/thumbs/sword_forge_gmae.webp",
     "category": "아케이드",
-    "description": "간단한 대장간 운영 게임입니다."
+    "description": "대장장이가 되어 검을 두드리고 단계별로 강화하며 전설의 명검을 완성해 나가는 대장간 육성 게임입니다. 강화 확률의 긴장감 속에서 의뢰를 수행하고 장비를 업그레이드하는 성장의 재미를 느낄 수 있습니다."
   },
   {
     "id": "neonrider",
@@ -45,7 +45,7 @@
     "url": "https://dkflakz.github.io/neon-rider/",
     "thumbnail": "./assets/thumbs/neonrider.webp",
     "category": "액션",
-    "description": "감각적인 네온 라이더의 차량들을 피하며 질주하는 게임입니다."
+    "description": "화려한 사이버 네온 야경 속 고속도로를 질주하며 밀려드는 차량과 장애물을 아슬아슬하게 회피하는 스피드 레이싱 액션 게임입니다. 속도가 빨라질수록 극대화되는 긴장감과 반사신경 대결을 경험해 보세요."
   },
   {
     "id": "landlord",
@@ -53,7 +53,7 @@
     "url": "https://dkflakz.github.io/Building_Tycoon/",
     "thumbnail": "./assets/thumbs/landlord.webp",
     "category": "시뮬레이션",
-    "description": "월세 정산과 건물 증축, 알바 고용으로 최고의 빌딩 오너가 되는 경영 시뮬레이션입니다."
+    "description": "작은 건물에서 시작해 월세 정산, 세입자 관리, 건물 증축, 알바 및 비서 고용을 통해 최고의 빌딩 오너로 성장하는 경영 시뮬레이션입니다. 전략적인 자산 운용과 다채로운 이벤트를 통해 나만의 부동산 제국을 세워 보세요."
   },
   {
     "id": "life-upgrade",
@@ -61,7 +61,7 @@
     "url": "https://dkflakz.github.io/life_enhancement/",
     "thumbnail": "./assets/thumbs/life-upgrade.webp",
     "category": "시뮬레이션",
-    "description": "선택과 확률로 인생 랭크를 끌어올리고 다양한 엔딩을 수집하는 인생 시뮬레이션입니다."
+    "description": "매 순간의 선택과 강화 확률에 도전해 인생 랭크를 끌어올리고 다양한 엔딩을 수집하는 텍스트 기반 인생 시뮬레이션입니다. 보호 아이템과 영구 업그레이드를 활용해 리스크를 관리하며 최고 등급에 도전하세요."
   },
   {
     "id": "girl-runner",
@@ -69,7 +69,7 @@
     "url": "https://dkflakz.github.io/girl_runner/",
     "thumbnail": "./assets/thumbs/girl-runner.webp",
     "category": "액션",
-    "description": "도심 등굣길을 질주하며 장애물을 피하고 아이템을 모아 최고 기록에 도전하는 러너 게임입니다."
+    "description": "도심 등굣길을 배경으로 점프와 슬라이드를 구사해 장애물을 피하고 아이템을 수집하는 2D 횡스크롤 무한 러너 게임입니다. 경쾌한 템포와 귀여운 캐릭터 연출 속에서 매 판 새로운 최고 기록에 도전할 수 있습니다."
   },
   {
     "id": "last-war-bridge",
@@ -77,6 +77,6 @@
     "url": "https://dkflakz.github.io/war-shooter/",
     "thumbnail": "./assets/thumbs/last-war-bridge.webp",
     "category": "아케이드",
-    "description": "몰려오는 적을 막아내고 지원 스킬과 업그레이드로 최후의 적을 쓰러뜨리는 서바이벌 게임입니다."
+    "description": "다리 위를 몰려오는 적 웨이브를 상대로 병력을 증식하고 7종의 전술 지원 스킬을 조합해 막아내는 전략 서바이벌 슈터입니다. 기지 업그레이드와 스테이지·무한 모드를 오가며 최후의 보스를 격파해 보세요."
   }
 ]
