@@ -54,7 +54,6 @@
   <!-- 상단 네비게이션 -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-navy-950/85 border-b border-slate-200 dark:border-navy-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- 브랜드 로고/타이틀 -->
       <a href="./" class="flex items-center gap-3 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0">
           <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -68,7 +67,6 @@
         </div>
       </a>
 
-      <!-- 다크/라이트 모드 토글 -->
       <button id="themeToggleBtn" type="button" class="p-2.5 rounded-xl bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 dark:hover:bg-navy-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-navy-700 transition-colors shrink-0" title="다크/라이트 모드 전환" aria-label="테마 전환">
         <svg class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="4" />
@@ -122,36 +120,11 @@
     <section>
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">전체 게임 라이브러리</h3>
-        <span id="gameCountLabel" class="text-xs font-semibold text-slate-500 dark:text-slate-400">불러오는 중...</span>
-      </div>
-
-      <!-- 로딩 상태 -->
-      <div id="loadingState" class="py-16 text-center rounded-2xl border border-dashed border-slate-300 dark:border-navy-700 bg-white/50 dark:bg-navy-900/40">
-        <div class="inline-block w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mb-3"></div>
-        <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">게임 목록을 불러오는 중입니다...</p>
-      </div>
-
-      <!-- 에러 상태 -->
-      <div id="errorState" class="hidden py-14 px-6 text-center rounded-2xl border border-rose-200 dark:border-rose-500/30 bg-rose-50/70 dark:bg-rose-500/10 space-y-4">
-        <div class="w-12 h-12 mx-auto rounded-2xl bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10" />
-            <path d="M12 8v4M12 16h.01" />
-          </svg>
-        </div>
-        <div class="space-y-1">
-          <p class="text-sm sm:text-base font-bold text-rose-700 dark:text-rose-300">게임 설정 파일을 불러오지 못했습니다.</p>
-          <p id="errorDetail" class="text-xs text-rose-600/80 dark:text-rose-300/80">
-            <code>./assets/games-config.json</code> 파일 경로와 배포 상태를 확인해 주세요.
-          </p>
-        </div>
-        <button id="retryBtn" type="button" class="px-5 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-colors">
-          다시 시도하기
-        </button>
+        <span id="gameCountLabel" class="text-xs font-semibold text-slate-500 dark:text-slate-400">총 10개</span>
       </div>
 
       <!-- 카드 그리드 -->
-      <div id="gamesGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
       <!-- 빈 검색 결과 -->
       <div id="emptyState" class="hidden py-16 text-center rounded-2xl border border-dashed border-slate-300 dark:border-navy-700 bg-white/50 dark:bg-navy-900/40">
@@ -167,438 +140,407 @@
   </footer>
 
   <script>
-    (function () {
-      'use strict';
+    const GAMES_CONFIG_CANDIDATES = [
+      './assets/games-config.json',
+      './games-config.json',
+      './games.json'
+    ];
+    const THEME_KEY = 'play_arcade_lab_portal_theme';
 
-      // Candidate JSON configuration paths ordered by primary assets layout first
-      var GAMES_CONFIG_CANDIDATES = [
-        './assets/games-config.json',
-        'assets/games-config.json',
-        './games-config.json',
-        './games.json'
-      ];
-      var THEME_KEY = 'play_arcade_lab_portal_theme';
+    // fetch 지연/실패 시에도 빈 화면이 뜨지 않도록 하는 정적 폴백 게임 목록
+    const FALLBACK_GAMES = [
+      {
+        id: 'asmr',
+        title: 'LUXURY ASMR STUDIO',
+        url: 'https://dkflakz.github.io/asmr/',
+        thumbnail: './assets/thumbs/asmr.webp',
+        category: '아케이드',
+        description: '다양하고 고급진 asmr 입니다'
+      },
+      {
+        id: 'cut',
+        title: '과일자르기',
+        url: 'https://dkflakz.github.io/cut/',
+        thumbnail: './assets/thumbs/cut.webp',
+        category: '아케이드',
+        description: '다 잘라버리는 게임입니다.'
+      },
+      {
+        id: 'smash_range',
+        title: '박살 사격장',
+        url: 'https://dkflakz.github.io/smash_range/',
+        thumbnail: './assets/thumbs/smash_range.webp',
+        category: '액션',
+        description: '그냥 생각없이 사격하는 게임입니다.'
+      },
+      {
+        id: 'pokeballl',
+        title: '포켓볼',
+        url: 'https://dkflakz.github.io/pokeballl/',
+        thumbnail: './assets/thumbs/pokeballl.webp',
+        category: '아케이드',
+        description: '간단한 포켓볼입니다. 2인용도 가능합니다.'
+      },
+      {
+        id: 'sword_forge_gmae',
+        title: '천마대장간',
+        url: 'https://dkflakz.github.io/sword_forge_gmae/',
+        thumbnail: './assets/thumbs/sword_forge_gmae.webp',
+        category: '아케이드',
+        description: '간단한 대장간 운영 게임입니다.'
+      },
+      {
+        id: 'neonrider',
+        title: '네온라이더',
+        url: 'https://dkflakz.github.io/neon-rider/',
+        thumbnail: './assets/thumbs/neonrider.webp',
+        category: '액션',
+        description: '감각적인 네온 라이더의 차량들을 피하며 질주하는 게임입니다.'
+      },
+      {
+        id: 'landlord',
+        title: '대건물주',
+        url: 'https://dkflakz.github.io/Building_Tycoon/',
+        thumbnail: './assets/thumbs/landlord.webp',
+        category: '시뮬레이션',
+        description: '월세 정산과 건물 증축, 알바 고용으로 최고의 빌딩 오너가 되는 경영 시뮬레이션입니다.'
+      },
+      {
+        id: 'life-upgrade',
+        title: '인생 강화하기',
+        url: 'https://dkflakz.github.io/life_enhancement/',
+        thumbnail: './assets/thumbs/life-upgrade.webp',
+        category: '시뮬레이션',
+        description: '선택과 확률로 인생 랭크를 끌어올리고 다양한 엔딩을 수집하는 인생 시뮬레이션입니다.'
+      },
+      {
+        id: 'girl-runner',
+        title: '소녀 달리기',
+        url: 'https://dkflakz.github.io/girl_runner/',
+        thumbnail: './assets/thumbs/girl-runner.webp',
+        category: '액션',
+        description: '도심 등굣길을 질주하며 장애물을 피하고 아이템을 모아 최고 기록에 도전하는 러너 게임입니다.'
+      },
+      {
+        id: 'last-war-bridge',
+        title: '라스트 워 브릿지 서바이벌',
+        url: 'https://dkflakz.github.io/war-shooter/',
+        thumbnail: './assets/thumbs/last-war-bridge.webp',
+        category: '아케이드',
+        description: '몰려오는 적을 막아내고 지원 스킬과 업그레이드로 최후의 적을 쓰러뜨리는 서바이벌 게임입니다.'
+      }
+    ];
 
-      // Category SVG fallback presets matching the original portal design
-      var SVG_PRESETS = {
-        '시뮬레이션': {
-          gradient: 'from-amber-500 via-orange-600 to-slate-900',
-          svg: '<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none"><rect x="14" y="10" width="36" height="46" rx="4" fill="rgba(255,255,255,0.18)" stroke="white" stroke-width="2.5"/><path d="M22 20h6M36 20h6M22 30h6M36 30h6M22 40h6M36 40h6" stroke="white" stroke-width="3" stroke-linecap="round"/><rect x="27" y="46" width="10" height="10" rx="1.5" fill="white"/></svg>'
-        },
-        '액션': {
-          gradient: 'from-pink-500 via-rose-500 to-indigo-900',
-          svg: '<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none"><circle cx="38" cy="14" r="6" fill="white"/><path d="M20 26l12-2 8 8-6 10 10 10M24 38l-10 8M32 24l-8 14" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-        },
-        '아케이드': {
-          gradient: 'from-sky-500 via-blue-700 to-slate-950',
-          svg: '<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none"><rect x="10" y="18" width="44" height="28" rx="10" fill="rgba(255,255,255,0.18)" stroke="white" stroke-width="2.5"/><path d="M22 26v12M16 32h12" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="29" r="2.5" fill="white"/><circle cx="47" cy="35" r="2.5" fill="white"/></svg>'
-        },
-        '퍼즐': {
-          gradient: 'from-emerald-500 via-teal-600 to-cyan-900',
-          svg: '<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none"><path d="M22 14h10a4 4 0 1 1 0 8h10v10a4 4 0 1 1 8 0v10H14V22h8v-8z" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="2.5" stroke-linejoin="round"/></svg>'
-        },
-        '유틸리티': {
-          gradient: 'from-indigo-500 via-violet-600 to-slate-900',
-          svg: '<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="14" stroke="white" stroke-width="3" fill="rgba(255,255,255,0.15)"/><circle cx="32" cy="32" r="5" fill="white"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8" stroke="white" stroke-width="3.5" stroke-linecap="round"/></svg>'
+    // 카테고리별 SVG 폴백 프리셋
+    const SVG_PRESETS = {
+      '시뮬레이션': {
+        gradient: 'from-amber-500 via-orange-600 to-slate-900',
+        svg: '<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none"><rect x="14" y="10" width="36" height="46" rx="4" fill="rgba(255,255,255,0.18)" stroke="white" stroke-width="2.5"/><path d="M22 20h6M36 20h6M22 30h6M36 30h6M22 40h6M36 40h6" stroke="white" stroke-width="3" stroke-linecap="round"/><rect x="27" y="46" width="10" height="10" rx="1.5" fill="white"/></svg>'
+      },
+      '액션': {
+        gradient: 'from-pink-500 via-rose-500 to-indigo-900',
+        svg: '<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none"><circle cx="38" cy="14" r="6" fill="white"/><path d="M20 26l12-2 8 8-6 10 10 10M24 38l-10 8M32 24l-8 14" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      },
+      '아케이드': {
+        gradient: 'from-sky-500 via-blue-700 to-slate-950',
+        svg: '<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none"><rect x="10" y="18" width="44" height="28" rx="10" fill="rgba(255,255,255,0.18)" stroke="white" stroke-width="2.5"/><path d="M22 26v12M16 32h12" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="29" r="2.5" fill="white"/><circle cx="47" cy="35" r="2.5" fill="white"/></svg>'
+      },
+      '퍼즐': {
+        gradient: 'from-emerald-500 via-teal-600 to-cyan-900',
+        svg: '<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none"><path d="M22 14h10a4 4 0 1 1 0 8h10v10a4 4 0 1 1 8 0v10H14V22h8v-8z" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="2.5" stroke-linejoin="round"/></svg>'
+      },
+      '유틸리티': {
+        gradient: 'from-indigo-500 via-violet-600 to-slate-900',
+        svg: '<svg class="w-16 h-16 text-white drop-shadow-lg" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="14" stroke="white" stroke-width="3" fill="rgba(255,255,255,0.15)"/><circle cx="32" cy="32" r="5" fill="white"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8" stroke="white" stroke-width="3.5" stroke-linecap="round"/></svg>'
+      }
+    };
+
+    const state = {
+      games: FALLBACK_GAMES.slice(),
+      activeCategory: '전체',
+      searchQuery: ''
+    };
+
+    const emptyState = document.getElementById('emptyState');
+    const gamesGrid = document.getElementById('gamesGrid');
+    const categoryFilters = document.getElementById('categoryFilters');
+    const gameCountLabel = document.getElementById('gameCountLabel');
+    const searchInput = document.getElementById('searchInput');
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+      document.getElementById('themeToggleBtn').addEventListener('click', function () {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
+    }
+
+    function buildSvgFallbackHtml(category, title) {
+      const preset = SVG_PRESETS[category] || SVG_PRESETS['아케이드'];
+      return (
+        '<div class="w-full h-full bg-gradient-to-br ' + preset.gradient + ' flex flex-col items-center justify-center relative overflow-hidden gap-2 p-4 text-center">' +
+          '<div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.22),transparent_60%)]"></div>' +
+          '<div class="relative z-10">' + preset.svg + '</div>' +
+          '<span class="relative z-10 text-xs font-bold text-white/90 truncate max-w-full">' + escapeHtml(title || 'GAME') + '</span>' +
+        '</div>'
+      );
+    }
+
+    function getThumbCandidates(game) {
+      const list = [];
+      const raw = String(game.thumbnail || '').trim();
+      const id = String(game.id || '').trim();
+
+      if (raw) {
+        if (/^(https?:)?\/\//i.test(raw) || raw.indexOf('data:') === 0) {
+          return [raw];
         }
-      };
-
-      var state = {
-        games: [],
-        activeCategory: '전체',
-        searchQuery: ''
-      };
-
-      var loadingState = document.getElementById('loadingState');
-      var errorState = document.getElementById('errorState');
-      var errorDetail = document.getElementById('errorDetail');
-      var emptyState = document.getElementById('emptyState');
-      var gamesGrid = document.getElementById('gamesGrid');
-      var categoryFilters = document.getElementById('categoryFilters');
-      var gameCountLabel = document.getElementById('gameCountLabel');
-      var searchInput = document.getElementById('searchInput');
-      var retryBtn = document.getElementById('retryBtn');
-      var themeToggleBtn = document.getElementById('themeToggleBtn');
-      var yearEl = document.getElementById('year');
-
-      if (yearEl) {
-        yearEl.textContent = String(new Date().getFullYear());
+        list.push(raw);
+        if (raw.indexOf('./thumbs/') === 0) {
+          list.push('./assets/' + raw.slice(2));
+        } else if (raw.indexOf('thumbs/') === 0) {
+          list.push('./assets/' + raw);
+        }
+        if (raw.indexOf('./assets/thumbs/') === 0) {
+          list.push('./' + raw.slice('./assets/'.length));
+        } else if (raw.indexOf('assets/thumbs/') === 0) {
+          list.push('./' + raw.slice('assets/'.length));
+        }
       }
 
-      // Safe HTML escaping
-      function escapeHtml(value) {
-        return String(value == null ? '' : value)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      // Safe external URL check
-      function isSafeUrl(url) {
-        if (typeof url !== 'string') return false;
-        var trimmed = url.trim();
-        if (!trimmed) return false;
-        try {
-          var parsed = new URL(trimmed, window.location.href);
-          return parsed.protocol === 'https:' || parsed.protocol === 'http:';
-        } catch (e) {
-          return false;
-        }
-      }
-
-      // Theme initialization and toggle
-      function initTheme() {
-        var saved = null;
-        try {
-          saved = localStorage.getItem(THEME_KEY);
-        } catch (e) {
-          saved = null;
-        }
-
-        if (saved === 'light') {
-          document.documentElement.classList.remove('dark');
-        } else {
-          document.documentElement.classList.add('dark');
-        }
-
-        if (themeToggleBtn) {
-          themeToggleBtn.addEventListener('click', function () {
-            var isDark = document.documentElement.classList.toggle('dark');
-            try {
-              localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
-            } catch (e) {
-              // Ignore storage quota / privacy errors
-            }
-          });
-        }
-      }
-
-      // Build SVG fallback markup
-      function buildSvgFallbackHtml(category, title) {
-        var preset = SVG_PRESETS[category] || SVG_PRESETS['아케이드'];
-        return (
-          '<div class="w-full h-full bg-gradient-to-br ' + preset.gradient + ' flex flex-col items-center justify-center relative overflow-hidden gap-2 p-4 text-center">' +
-            '<div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.22),transparent_60%)]"></div>' +
-            '<div class="relative z-10">' + preset.svg + '</div>' +
-            '<span class="relative z-10 text-xs font-bold text-white/90 truncate max-w-full">' + escapeHtml(title || 'GAME') + '</span>' +
-          '</div>'
+      if (id) {
+        list.push(
+          './assets/thumbs/' + id + '.webp',
+          './thumbs/' + id + '.webp',
+          './assets/thumbs/' + id + '.png',
+          './assets/thumbs/' + id + '.jpg'
         );
       }
 
-      // Cross-normalize and build unique thumbnail candidates
-      function getThumbCandidates(game) {
-        var list = [];
-        var raw = game && typeof game.thumbnail === 'string' ? game.thumbnail.trim() : '';
-        var id = game && typeof game.id === 'string' ? game.id.trim() : '';
+      const unique = [];
+      for (let i = 0; i < list.length; i++) {
+        if (unique.indexOf(list[i]) === -1) unique.push(list[i]);
+      }
+      return unique;
+    }
 
-        if (raw) {
-          if (/^(https?:)?\/\//i.test(raw) || raw.indexOf('data:') === 0) {
-            return [raw];
-          }
-          list.push(raw);
+    function loadThumbWithFallback(imgEl, fallbackEl, game) {
+      const candidates = getThumbCandidates(game);
+      let idx = 0;
 
-          if (raw.indexOf('./thumbs/') === 0) {
-            list.push('./assets/' + raw.slice(2));
-          } else if (raw.indexOf('thumbs/') === 0) {
-            list.push('./assets/' + raw);
-          }
-
-          if (raw.indexOf('./assets/thumbs/') === 0) {
-            list.push('./' + raw.slice('./assets/'.length));
-          } else if (raw.indexOf('assets/thumbs/') === 0) {
-            list.push('./' + raw.slice('assets/'.length));
-          }
-        }
-
-        if (id) {
-          list.push(
-            './assets/thumbs/' + id + '.webp',
-            './thumbs/' + id + '.webp',
-            './assets/thumbs/' + id + '.png',
-            './assets/thumbs/' + id + '.jpg',
-            './assets/' + id + '.webp',
-            './' + id + '.webp'
-          );
-        }
-
-        var unique = [];
-        for (var i = 0; i < list.length; i += 1) {
-          if (list[i] && unique.indexOf(list[i]) === -1) {
-            unique.push(list[i]);
-          }
-        }
-        return unique;
+      function showFallback() {
+        imgEl.style.display = 'none';
+        fallbackEl.style.display = 'block';
       }
 
-      // Probe thumbnail candidates sequentially and fall back to SVG preset
-      function loadThumbWithFallback(imgEl, fallbackEl, game) {
-        var candidates = getThumbCandidates(game);
-        var idx = 0;
-        var cacheBust = String(Date.now());
-
-        function showFallback() {
-          imgEl.style.display = 'none';
-          fallbackEl.style.display = 'block';
-        }
-
-        function tryNext() {
-          if (idx >= candidates.length) {
-            showFallback();
-            return;
-          }
-          var url = candidates[idx];
-          idx += 1;
-
-          var tester = new Image();
-          tester.onload = function () {
-            imgEl.src = url;
-            imgEl.style.display = 'block';
-            fallbackEl.style.display = 'none';
-          };
-          tester.onerror = function () {
-            tryNext();
-          };
-          tester.src = url + (url.indexOf('?') !== -1 ? '&' : '?') + 'v=' + cacheBust;
-        }
-
-        if (candidates.length === 0) {
+      function tryNext() {
+        if (idx >= candidates.length) {
           showFallback();
           return;
         }
-        tryNext();
+        const url = candidates[idx++];
+        const tester = new Image();
+        tester.onload = function () {
+          imgEl.src = url;
+          imgEl.style.display = 'block';
+          fallbackEl.style.display = 'none';
+        };
+        tester.onerror = tryNext;
+        tester.src = url + (url.indexOf('?') === -1 ? '?' : '&') + 'v=' + Date.now();
       }
 
-      // Extract array from supported JSON shapes
-      function extractGameList(data) {
-        if (Array.isArray(data)) return data;
-        if (data && Array.isArray(data.games)) return data.games;
-        if (data && Array.isArray(data.items)) return data.items;
-        return null;
+      if (candidates.length === 0) {
+        showFallback();
+        return;
       }
+      tryNext();
+    }
 
-      // Render category filter chips
-      function renderCategoryChips() {
-        var seen = {};
-        var dynamicCats = [];
-        for (var i = 0; i < state.games.length; i += 1) {
-          var cat = state.games[i] && typeof state.games[i].category === 'string'
-            ? state.games[i].category.trim()
-            : '';
-          if (cat && !seen[cat]) {
-            seen[cat] = true;
-            dynamicCats.push(cat);
-          }
-        }
-
-        var categories = ['전체'].concat(dynamicCats);
-        if (categories.indexOf(state.activeCategory) === -1) {
-          state.activeCategory = '전체';
-        }
-
-        categoryFilters.innerHTML = categories.map(function (cat) {
-          var active = cat === state.activeCategory;
-          var cls = active
-            ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20'
-            : 'bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-navy-700 hover:border-indigo-400';
-          return '<button type="button" data-cat="' + escapeHtml(cat) + '" class="cat-chip px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-colors ' + cls + '">' + escapeHtml(cat) + '</button>';
-        }).join('');
-
-        var chips = categoryFilters.querySelectorAll('.cat-chip');
-        for (var j = 0; j < chips.length; j += 1) {
-          chips[j].addEventListener('click', function (ev) {
-            state.activeCategory = ev.currentTarget.getAttribute('data-cat') || '전체';
-            renderPortal();
-          });
-        }
+    function renderCategoryChips() {
+      const catSet = [];
+      for (let i = 0; i < state.games.length; i++) {
+        const c = String(state.games[i].category || '').trim();
+        if (c && catSet.indexOf(c) === -1) catSet.push(c);
       }
+      const categories = ['전체'].concat(catSet);
+      if (categories.indexOf(state.activeCategory) === -1) state.activeCategory = '전체';
 
-      // Render portal cards
-      function renderPortal() {
-        renderCategoryChips();
-        var q = state.searchQuery.trim().toLowerCase();
+      categoryFilters.innerHTML = categories.map(function (cat) {
+        const active = cat === state.activeCategory;
+        const cls = active
+          ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20'
+          : 'bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-navy-700 hover:border-indigo-400';
+        return '<button type="button" data-cat="' + escapeHtml(cat) + '" class="cat-chip px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-colors ' + cls + '">' + escapeHtml(cat) + '</button>';
+      }).join('');
 
-        var filtered = state.games.filter(function (g) {
-          if (!g || typeof g !== 'object') return false;
-          var cat = typeof g.category === 'string' ? g.category.trim() : '';
-          var matchCat = state.activeCategory === '전체' || cat === state.activeCategory;
-          var title = typeof g.title === 'string' ? g.title.toLowerCase() : '';
-          var desc = typeof g.description === 'string' ? g.description.toLowerCase() : '';
-          var id = typeof g.id === 'string' ? g.id.toLowerCase() : '';
-          var matchQ = !q || title.indexOf(q) !== -1 || desc.indexOf(q) !== -1 || id.indexOf(q) !== -1;
-          return matchCat && matchQ;
-        });
-
-        gameCountLabel.textContent = '총 ' + filtered.length + '개';
-        gamesGrid.innerHTML = '';
-
-        if (filtered.length === 0) {
-          gamesGrid.classList.add('hidden');
-          emptyState.classList.remove('hidden');
-          return;
-        }
-
-        emptyState.classList.add('hidden');
-        gamesGrid.classList.remove('hidden');
-
-        for (var i = 0; i < filtered.length; i += 1) {
-          var game = filtered[i];
-          var categoryLabel = (typeof game.category === 'string' && game.category.trim()) || '아케이드';
-          var hasUrl = isSafeUrl(game.url);
-
-          var card = document.createElement('article');
-          card.className = 'group card-hover flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700/80 hover:border-indigo-400 dark:hover:border-indigo-500/70 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10';
-
-          var thumbWrap = document.createElement('div');
-          thumbWrap.className = 'relative aspect-video w-full overflow-hidden bg-slate-900';
-
-          var imgEl = document.createElement('img');
-          imgEl.alt = (game.title || '게임') + ' 썸네일';
-          imgEl.loading = 'lazy';
-          imgEl.className = 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-105';
-          imgEl.style.display = 'none';
-
-          var fallbackEl = document.createElement('div');
-          fallbackEl.className = 'w-full h-full';
-          fallbackEl.innerHTML = buildSvgFallbackHtml(categoryLabel, game.title);
-
-          var badge = document.createElement('span');
-          badge.className = 'absolute top-3 left-3 z-20 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-slate-950/70 text-white backdrop-blur-sm border border-white/10';
-          badge.textContent = categoryLabel;
-
-          thumbWrap.appendChild(imgEl);
-          thumbWrap.appendChild(fallbackEl);
-          thumbWrap.appendChild(badge);
-
-          loadThumbWithFallback(imgEl, fallbackEl, game);
-
-          var body = document.createElement('div');
-          body.className = 'p-5 flex-1 flex flex-col justify-between gap-4';
-
-          var textBox = document.createElement('div');
-          textBox.className = 'space-y-1.5';
-
-          var titleEl = document.createElement('h4');
-          titleEl.className = 'text-base font-extrabold text-slate-900 dark:text-white leading-snug';
-          titleEl.textContent = game.title || '제목 없음';
-          textBox.appendChild(titleEl);
-
-          if (typeof game.description === 'string' && game.description.trim()) {
-            var descEl = document.createElement('p');
-            descEl.className = 'text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2';
-            descEl.textContent = game.description.trim();
-            textBox.appendChild(descEl);
-          }
-
-          var actionWrap = document.createElement('div');
-          actionWrap.className = 'pt-3 border-t border-slate-100 dark:border-navy-800';
-
-          if (hasUrl) {
-            var playLink = document.createElement('a');
-            playLink.href = game.url.trim();
-            playLink.target = '_blank';
-            playLink.rel = 'noopener noreferrer';
-            playLink.className = 'block w-full text-center px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-colors';
-            playLink.textContent = '플레이하기';
-            actionWrap.appendChild(playLink);
-          } else {
-            var disabledBtn = document.createElement('button');
-            disabledBtn.type = 'button';
-            disabledBtn.disabled = true;
-            disabledBtn.className = 'block w-full text-center px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-slate-200 dark:bg-navy-800 text-slate-400 cursor-not-allowed';
-            disabledBtn.textContent = '링크 준비 중';
-            actionWrap.appendChild(disabledBtn);
-          }
-
-          body.appendChild(textBox);
-          body.appendChild(actionWrap);
-
-          card.appendChild(thumbWrap);
-          card.appendChild(body);
-          gamesGrid.appendChild(card);
-        }
-      }
-
-      // Load JSON from candidate paths sequentially
-      function loadGamesConfig() {
-        loadingState.classList.remove('hidden');
-        errorState.classList.add('hidden');
-        gamesGrid.classList.add('hidden');
-        emptyState.classList.add('hidden');
-        gameCountLabel.textContent = '불러오는 중...';
-
-        var attempts = [];
-        var idx = 0;
-
-        function tryNextConfig() {
-          if (idx >= GAMES_CONFIG_CANDIDATES.length) {
-            loadingState.classList.add('hidden');
-            errorState.classList.remove('hidden');
-            gameCountLabel.textContent = '로드 실패';
-            errorDetail.innerHTML = attempts.map(function (line) {
-              return '<code>' + escapeHtml(line) + '</code>';
-            }).join('<br />');
-            return;
-          }
-
-          var path = GAMES_CONFIG_CANDIDATES[idx];
-          idx += 1;
-
-          var resolvedUrl;
-          try {
-            resolvedUrl = new URL(path, window.location.href);
-            resolvedUrl.searchParams.set('t', String(Date.now()));
-          } catch (e) {
-            attempts.push(path + ' -> URL 오류');
-            tryNextConfig();
-            return;
-          }
-
-          fetch(resolvedUrl.toString(), { cache: 'no-store' })
-            .then(function (res) {
-              if (!res.ok) {
-                attempts.push(path + ' -> HTTP ' + res.status);
-                tryNextConfig();
-                return null;
-              }
-              return res.json();
-            })
-            .then(function (data) {
-              if (data === null) return;
-              var list = extractGameList(data);
-              if (!list) {
-                attempts.push(path + ' -> 배열 형식 아님');
-                tryNextConfig();
-                return;
-              }
-              state.games = list;
-              loadingState.classList.add('hidden');
-              renderPortal();
-            })
-            .catch(function (err) {
-              attempts.push(path + ' -> ' + (err && err.message ? err.message : '로드 실패'));
-              tryNextConfig();
-            });
-        }
-
-        tryNextConfig();
-      }
-
-      if (searchInput) {
-        searchInput.addEventListener('input', function (ev) {
-          state.searchQuery = ev.target.value || '';
+      const buttons = categoryFilters.querySelectorAll('.cat-chip');
+      for (let i = 0; i < buttons.length; i++) {
+        buttons[i].addEventListener('click', function () {
+          state.activeCategory = this.getAttribute('data-cat');
           renderPortal();
         });
       }
+    }
 
-      if (retryBtn) {
-        retryBtn.addEventListener('click', loadGamesConfig);
+    function renderPortal() {
+      renderCategoryChips();
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const filtered = state.games.filter(function (g) {
+        const matchCat = state.activeCategory === '전체' || String(g.category || '').trim() === state.activeCategory;
+        const matchQ = !q ||
+          String(g.title || '').toLowerCase().indexOf(q) !== -1 ||
+          String(g.description || '').toLowerCase().indexOf(q) !== -1 ||
+          String(g.id || '').toLowerCase().indexOf(q) !== -1;
+        return matchCat && matchQ;
+      });
+
+      gameCountLabel.textContent = '총 ' + filtered.length + '개';
+      gamesGrid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        gamesGrid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
       }
 
-      initTheme();
-      loadGamesConfig();
-    }());
+      emptyState.classList.add('hidden');
+      gamesGrid.classList.remove('hidden');
+
+      for (let i = 0; i < filtered.length; i++) {
+        const game = filtered[i];
+        const card = document.createElement('article');
+        card.className = 'group card-hover flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700/80 hover:border-indigo-400 dark:hover:border-indigo-500/70 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10';
+
+        const categoryLabel = String(game.category || '').trim() || '아케이드';
+        const hasUrl = Boolean(game.url && String(game.url).trim());
+
+        const thumbWrap = document.createElement('div');
+        thumbWrap.className = 'relative aspect-video w-full overflow-hidden bg-slate-900';
+
+        const imgEl = document.createElement('img');
+        imgEl.alt = (game.title || '게임') + ' 썸네일';
+        imgEl.loading = 'lazy';
+        imgEl.className = 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-105';
+        imgEl.style.display = 'none';
+
+        const fallbackEl = document.createElement('div');
+        fallbackEl.className = 'w-full h-full';
+        fallbackEl.innerHTML = buildSvgFallbackHtml(categoryLabel, game.title);
+
+        const badge = document.createElement('span');
+        badge.className = 'absolute top-3 left-3 z-20 px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-slate-950/70 text-white backdrop-blur-sm border border-white/10';
+        badge.textContent = categoryLabel;
+
+        thumbWrap.appendChild(imgEl);
+        thumbWrap.appendChild(fallbackEl);
+        thumbWrap.appendChild(badge);
+
+        loadThumbWithFallback(imgEl, fallbackEl, game);
+
+        const body = document.createElement('div');
+        body.className = 'p-5 flex-1 flex flex-col justify-between gap-4';
+
+        const textBox = document.createElement('div');
+        textBox.className = 'space-y-1.5';
+
+        const titleEl = document.createElement('h4');
+        titleEl.className = 'text-base font-extrabold text-slate-900 dark:text-white leading-snug';
+        titleEl.textContent = game.title || '제목 없음';
+        textBox.appendChild(titleEl);
+
+        if (game.description && String(game.description).trim()) {
+          const descEl = document.createElement('p');
+          descEl.className = 'text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2';
+          descEl.textContent = game.description;
+          textBox.appendChild(descEl);
+        }
+
+        const actionWrap = document.createElement('div');
+        actionWrap.className = 'pt-3 border-t border-slate-100 dark:border-navy-800';
+
+        if (hasUrl) {
+          const playLink = document.createElement('a');
+          playLink.href = game.url;
+          playLink.target = '_blank';
+          playLink.rel = 'noopener noreferrer';
+          playLink.className = 'block w-full text-center px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-colors';
+          playLink.textContent = '플레이하기';
+          actionWrap.appendChild(playLink);
+        } else {
+          const disabledBtn = document.createElement('button');
+          disabledBtn.type = 'button';
+          disabledBtn.disabled = true;
+          disabledBtn.className = 'block w-full text-center px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-slate-200 dark:bg-navy-800 text-slate-400 cursor-not-allowed';
+          disabledBtn.textContent = '링크 준비 중';
+          actionWrap.appendChild(disabledBtn);
+        }
+
+        body.appendChild(textBox);
+        body.appendChild(actionWrap);
+        card.appendChild(thumbWrap);
+        card.appendChild(body);
+        gamesGrid.appendChild(card);
+      }
+    }
+
+    function extractGameList(data) {
+      if (Array.isArray(data)) return data;
+      if (data && Array.isArray(data.games)) return data.games;
+      if (data && Array.isArray(data.items)) return data.items;
+      return null;
+    }
+
+    function loadGamesConfig() {
+      // 1. 초기 화면이 비지 않도록 정적 폴백 목록을 즉시 렌더링
+      renderPortal();
+
+      // 2. 이후 실제 JSON 파일을 후보 순서대로 조회해 성공 시 최신 목록으로 교체
+      let idx = 0;
+      function tryNext() {
+        if (idx >= GAMES_CONFIG_CANDIDATES.length) return;
+        const path = GAMES_CONFIG_CANDIDATES[idx++];
+        fetch(path + '?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            const list = extractGameList(data);
+            if (!list || list.length === 0) throw new Error('Invalid JSON');
+            state.games = list;
+            renderPortal();
+          })
+          .catch(function () {
+            tryNext();
+          });
+      }
+      tryNext();
+    }
+
+    searchInput.addEventListener('input', function (e) {
+      state.searchQuery = e.target.value;
+      renderPortal();
+    });
+
+    initTheme();
+    loadGamesConfig();
   </script>
 </body>
 </html>
